@@ -137,6 +137,9 @@ h1,h2,h3,p{margin:0}
 .sum-row .label{font-size:12.5px;color:var(--ink-2);font-weight:700}
 .sum-row .value{font-size:23px;font-weight:800;letter-spacing:-.8px;margin-top:5px;white-space:nowrap}
 .sum-row .sub{font-size:11.5px;color:var(--muted);margin-top:4px;letter-spacing:-.2px}
+.sum-side{text-align:right;flex:0 0 auto;padding-top:2px}
+.sum-side .k{font-size:11px;color:var(--muted);font-weight:700}
+.sum-side .v{font-size:13px;font-weight:800;color:var(--ink-2);margin-top:4px;letter-spacing:-.3px}
 .toolbar{display:flex;gap:8px;align-items:center;margin-top:12px}
 .toolbar select{flex:1}
 .seg{display:flex;background:#EDEAF7;border-radius:12px;padding:4px;gap:4px}
@@ -188,6 +191,7 @@ select.input{
 input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
 .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible;padding-bottom:0}
 .chip{flex:0 0 auto;height:36px;padding:0 13px;border-radius:999px;background:#F4F2FB;color:var(--ink-2);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px;letter-spacing:-.2px}
 .chip.on{background:var(--purple);color:#fff;box-shadow:0 4px 10px rgba(90,70,220,.25)}
 .quick-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -397,7 +401,7 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
       </div>
       <div class="field">
         <label>카테고리</label>
-        <div class="chips" id="lsCats"></div>
+        <div class="chips wrap" id="lsCats"></div>
       </div>
       <div class="field">
         <label for="lsDate">날짜</label>
@@ -834,6 +838,12 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
     var monthly = monthlyFixedTotal(active);
     var annual = annualFixedTotal(active);
 
+    var today = todayDate();
+    var monthEnd = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+    var remaining = active.map(function (i) { return { it: i, d: nextPayDateOf(i, today) }; })
+      .filter(function (x) { return x.d <= monthEnd; });
+    var remainSum = remaining.reduce(function (acc, x) { return acc + x.it.amount; }, 0);
+
     var counts = {
       all: state.fixed.length,
       sub: state.fixed.filter(function (i) { return i.type === 'sub'; }).length,
@@ -886,6 +896,9 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
             '<div class="value">' + won(monthly) + '</div>' +
             '<div class="sub">활성 ' + active.length + '건 · 연 ' + won(annual) + '</div>' +
           '</div>' +
+          (remaining.length
+            ? '<div class="sum-side"><div class="k">이번 달 남은 결제</div><div class="v">' + remaining.length + '건 · ' + won(remainSum) + '</div></div>'
+            : '') +
         '</div>' +
       '</div>' +
 
