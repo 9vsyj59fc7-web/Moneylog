@@ -1421,7 +1421,7 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = '가계부-백업-' + dateKey(todayDate()) + '.json';
+      a.download = '머니로그-백업-' + dateKey(todayDate()) + '.json';
       a.style.display = 'none';
       document.body.appendChild(a);
       a.click();
