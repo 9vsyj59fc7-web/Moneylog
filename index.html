@@ -253,6 +253,8 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:#2B2740;color:#fff;font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:88vw;text-align:center;letter-spacing:-.2px;box-shadow:0 10px 24px rgba(20,16,40,.28)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+body.sheet-open .toast{bottom:auto;top:calc(env(safe-area-inset-top) + 18px);transform:translate(-50%,-10px);background:#2B2740}
+body.sheet-open .toast.on{transform:translate(-50%,0)}
 /* ---------- misc ---------- */
 .warn{background:#FFF6E6;border:1px solid #F6E0B4;color:#8A5A12;font-size:12px;line-height:1.6;border-radius:13px;padding:11px 13px;margin-top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -826,7 +828,7 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
         '</span>' +
         '<span class="amt"><span class="v">' + amtTxt + '</span><small>' + esc(nextTxt) + '</small></span>' +
       '</button>' +
-      '<label class="switch" aria-label="' + esc(it.name) + ' 결제 중 전환">' +
+      '<label class="switch" aria-label="' + esc(it.name) + ' 결제 중">' +
         '<input type="checkbox" data-switch="' + esc(it.id) + '"' + (it.active ? ' checked' : '') + ' />' +
         '<span class="track"></span>' +
       '</label>' +
@@ -1316,6 +1318,7 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
     if (!s) return;
     s.classList.add('open');
     s.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-open');
     document.body.style.overflow = 'hidden';
   }
   function closeSheets() {
@@ -1324,6 +1327,7 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
       s.setAttribute('aria-hidden', 'true');
     });
     document.body.style.overflow = '';
+    document.body.classList.remove('sheet-open');
     editingFixedId = null;
     editingLedgerId = null;
   }
