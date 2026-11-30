@@ -1348,15 +1348,17 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
   }
 
   function seedLedger() {
-    var mk = currentMonthKey();
+    var mk = ui.ledgerMonth || currentMonthKey();
+    var parts = mk.split('-');
+    var y = Number(parts[0]), m0 = Number(parts[1]) - 1;
     var existing = entriesForMonth(mk).length;
-    if (existing && !window.confirm(mk.split('-')[1] + '월에 이미 ' + existing + '건이 있어요. 예시 내역을 추가할까요?')) return;
-    var t = todayDate();
-    var y = t.getFullYear(), m0 = t.getMonth();
+    if (existing && !window.confirm(Number(parts[1]) + '월에 이미 ' + existing + '건이 있어요. 예시 내역을 추가할까요?')) return;
     var dim = daysInMonth(y, m0);
-    var todayD = t.getDate();
+    var todayD = todayDate().getDate();
+    var isNow = mk === currentMonthKey();
+    // 이번 달은 오늘까지의 날짜로, 다른 달은 그 달 안에 고르게 펼쳐서 채운다.
     function d(offset) {
-      var day = clamp(todayD - offset, 1, dim);
+      var day = isNow ? clamp(todayD - offset, 1, dim) : clamp(dim - offset, 1, dim);
       return y + '-' + pad2(m0 + 1) + '-' + pad2(day);
     }
     var rows = [
@@ -1382,6 +1384,7 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
     save();
     ui.ledgerMonth = mk;
     ui.tab = 'ledger';
+    draft.date = isNow ? dateKey(todayDate()) : mk + '-01';
     render();
     toast(added ? '예시 내역 ' + added + '건을 채웠어요' : '이미 예시 내역이 있어요');
   }
@@ -1486,7 +1489,7 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
       case 'ledger-edit': openLedgerSheet(el.getAttribute('data-id')); break;
       case 'month-prev': shiftMonth(-1); break;
       case 'month-next': shiftMonth(1); break;
-      case 'month-now': ui.ledgerMonth = currentMonthKey(); render(); break;
+      case 'month-now': ui.ledgerMonth = currentMonthKey(); syncDraftDateToMonth(); render(); break;
       case 'sheet-close': closeSheets(); break;
       case 'export': exportJSON(); break;
       case 'import': {
@@ -1518,7 +1521,18 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
     var p = ui.ledgerMonth.split('-');
     var d = new Date(Number(p[0]), Number(p[1]) - 1 + n, 1);
     ui.ledgerMonth = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+    syncDraftDateToMonth();
     render();
+  }
+
+  // 빠른 기록의 날짜를 보고 있는 달에 맞춰 둔다 (이번 달이면 오늘, 아니면 1일).
+  function syncDraftDateToMonth() {
+    var t = todayDate();
+    if (ui.ledgerMonth === monthKey(t)) {
+      draft.date = dateKey(t);
+    } else if (String(draft.date).slice(0, 7) !== ui.ledgerMonth) {
+      draft.date = ui.ledgerMonth + '-01';
+    }
   }
 
   /* ================= init ================= */
