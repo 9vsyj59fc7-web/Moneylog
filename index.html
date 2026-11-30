@@ -80,7 +80,8 @@ h1,h2,h3,p{margin:0}
 .pill-btn svg{width:13px;height:13px}
 #heroSub{position:relative;z-index:1;margin-top:7px;font-size:13px;color:rgba(255,255,255,.85);letter-spacing:-.2px}
 /* ---------- layout ---------- */
-.view{position:relative;z-index:2;margin-top:-58px;padding:0 14px}
+.view{position:relative;z-index:2;margin-top:-34px;padding:0 14px}
+.view.overlap{margin-top:-58px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card{background:#fff;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
 .stat{background:#fff;border-radius:var(--radius);padding:15px 14px;box-shadow:var(--shadow)}
@@ -885,7 +886,6 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
             '<div class="value">' + won(monthly) + '</div>' +
             '<div class="sub">활성 ' + active.length + '건 · 연 ' + won(annual) + '</div>' +
           '</div>' +
-          '<button class="btn sm" data-act="fixed-add">+ 추가</button>' +
         '</div>' +
       '</div>' +
 
@@ -897,7 +897,7 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
 
       '<div class="toolbar">' +
         '<select class="input" id="fixedCatFilter" aria-label="카테고리 필터">' + catOptions.join('') + '</select>' +
-        '<button class="btn sm ghost" data-act="fixed-add" style="height:44px;border-radius:13px">+ 새 항목</button>' +
+        '<button class="btn sm" data-act="fixed-add" style="height:44px;border-radius:13px;padding:0 15px">항목 추가</button>' +
       '</div>' +
 
       '<div style="height:12px"></div>' +
@@ -970,7 +970,7 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
     }).join('');
 
     return '<div class="card" style="margin-top:12px">' +
-      '<div class="quick-title"><h2>빠른 기록</h2><span>' + esc(monthLabel(ui.ledgerMonth)) + '</span></div>' +
+      '<div class="quick-title"><h2>빠른 기록</h2><span id="qaHint">금액과 내용만 넣으면 돼요</span></div>' +
       '<div class="seg" id="qaType">' +
         '<button type="button" data-qa-type="expense" class="' + (draft.type === 'expense' ? 'on' : '') + '">지출</button>' +
         '<button type="button" data-qa-type="income" class="' + (draft.type === 'income' ? 'on' : '') + '">수입</button>' +
@@ -1039,6 +1039,7 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
   function render() {
     var view = $('#view');
     if (!view) return;
+    view.classList.toggle('overlap', ui.tab === 'dash');
     if (ui.tab === 'fixed') view.innerHTML = fixedHTML();
     else if (ui.tab === 'ledger') view.innerHTML = ledgerHTML();
     else view.innerHTML = dashHTML();
@@ -1463,7 +1464,7 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
     t.textContent = msg;
     t.classList.add('on');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2100);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); t.textContent = ''; }, 2100);
   }
 
   /* ================= events ================= */
