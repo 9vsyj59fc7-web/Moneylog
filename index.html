@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="머니로그" />
+<meta name="application-name" content="머니로그" />
+<meta name="theme-color" content="#5A45D4" />
+<meta name="description" content="머니로그(MoneyLog) - 구독·통신비 고정비와 수입·지출 가계부를 한 곳에서 관리하는 모바일 웹 앱" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0RTNBQzQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5Qzg2RjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTI4IDMxIEwzOCA2OSBMNTAgNDIgTDYyIDY5IEw3MiAzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMiA0NS41IEg2OCBNMzIgNTQuNSBINjgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" />
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+<title>머니로그</title>
+<style>
+:root{
+  --purple:#5A45D4;
+  --purple-2:#7A66EE;
+  --purple-soft:#EFEBFE;
+  --ink:#1B1A2B;
+  --ink-2:#5C5A70;
+  --muted:#8E8CA0;
+  --line:#EAE8F2;
+  --bg:#F2F1F7;
+  --dark:#2E2A48;
+  --radius:18px;
+  --shadow:0 6px 18px rgba(40,32,90,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#E9E7F0;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:15px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0}
+input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
+h1,h2,h3,p{margin:0}
+.app{
+  position:relative;
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  background:var(--bg);
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+}
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  padding:calc(env(safe-area-inset-top) + 16px) 18px 76px;
+  background:linear-gradient(135deg,#5440CB 0%,#6D57E4 48%,#9B86F6 100%);
+  color:#fff;
+  border-radius:0 0 28px 28px;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-50px;top:-70px;width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,.10);pointer-events:none;
+}
+.hero::before{
+  content:"";position:absolute;left:-40px;bottom:-90px;width:170px;height:170px;border-radius:50%;
+  background:rgba(255,255,255,.07);pointer-events:none;
+}
+.hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:1}
+.hero-brand{min-width:0}
+.brand-en{display:block;font-size:9.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:1px}
+.hero h1{font-size:23px;font-weight:800;letter-spacing:-.7px;line-height:1.15}
+.hero-actions{display:flex;gap:6px}
+.pill-btn{
+  display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:999px;
+  background:rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:700;
+  border:1px solid rgba(255,255,255,.18);
+}
+.pill-btn:active{background:rgba(255,255,255,.32)}
+.pill-btn svg{width:13px;height:13px}
+#heroSub{position:relative;z-index:1;margin-top:7px;font-size:13px;color:rgba(255,255,255,.85);letter-spacing:-.2px}
+/* ---------- layout ---------- */
+.view{position:relative;z-index:2;margin-top:-58px;padding:0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.stat{background:#fff;border-radius:var(--radius);padding:15px 14px;box-shadow:var(--shadow)}
+.stat .label{font-size:12.5px;color:var(--ink-2);font-weight:700;letter-spacing:-.2px}
+.stat .value{font-size:21px;font-weight:800;letter-spacing:-.7px;margin-top:6px;white-space:nowrap}
+.stat .value small{font-size:12.5px;font-weight:700;margin-left:1px}
+.stat .sub{font-size:11.5px;color:var(--muted);margin-top:5px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}
+.sec h2{font-size:16px;font-weight:800;letter-spacing:-.4px}
+.sec .link{font-size:12.5px;font-weight:700;color:var(--purple)}
+.note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:10px}
+/* ---------- dark upcoming card ---------- */
+.dark-card{
+  background:linear-gradient(135deg,#2C2846 0%,#413A69 100%);
+  color:#fff;border-radius:var(--radius);padding:16px 16px 8px;
+  box-shadow:0 12px 26px rgba(28,22,60,.20);
+}
+.dark-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.dark-head span{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.65)}
+.dark-head b{font-size:12.5px;font-weight:800;color:rgba(255,255,255,.9)}
+.pay-row{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.pay-row:last-child{border-bottom:0;padding-bottom:9px}
+.pay-ico{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+.pay-body{flex:1;min-width:0}
+.pay-name{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pay-sub{font-size:11.5px;color:rgba(255,255,255,.58);margin-top:1px}
+.pay-right{text-align:right;flex:0 0 auto}
+.pay-amt{font-size:13px;font-weight:800;letter-spacing:-.3px}
+.dday{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}
+.dday.soon{background:#F0A03C;color:#33230A}
+.dday.today{background:#F2637A;color:#fff}
+.dark-empty{padding:16px 2px 20px;text-align:center;font-size:13px;font-weight:700;color:rgba(255,255,255,.9);line-height:1.6}
+.dark-empty span{font-size:11.5px;font-weight:500;color:rgba(255,255,255,.55)}
+/* ---------- balance ---------- */
+.bal-wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.bal-label{font-size:12.5px;color:var(--ink-2);font-weight:700}
+.bal{font-size:25px;font-weight:800;letter-spacing:-.9px;margin-top:5px}
+.bal.neg{color:#D8455C}
+.bal-side{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.55;flex:0 0 auto}
+.bal-side b{display:inline-block;margin-top:1px;font-size:13.5px;color:var(--ink-2)}
+/* ---------- bars ---------- */
+.bar-row{margin-top:13px}
+.bar-row:first-of-type{margin-top:4px}
+.bar-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:6px;gap:8px}
+.bar-top .cat{font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-top .num{color:var(--muted);font-weight:600;font-size:11.5px;flex:0 0 auto}
+.bar-top .num b{color:var(--ink);font-weight:800;font-size:12px;margin-left:5px}
+.bar-track{height:8px;background:#F0EEF7;border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;transition:width .35s ease}
+.cat-empty{font-size:12.5px;color:var(--muted);padding:14px 0 6px;text-align:center;line-height:1.6}
+/* ---------- fixed tab ---------- */
+.sum-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sum-row .label{font-size:12.5px;color:var(--ink-2);font-weight:700}
+.sum-row .value{font-size:23px;font-weight:800;letter-spacing:-.8px;margin-top:5px;white-space:nowrap}
+.sum-row .sub{font-size:11.5px;color:var(--muted);margin-top:4px;letter-spacing:-.2px}
+.toolbar{display:flex;gap:8px;align-items:center;margin-top:12px}
+.toolbar select{flex:1}
+.seg{display:flex;background:#EDEAF7;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;height:38px;border-radius:9px;font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:-.3px;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--purple);box-shadow:0 2px 8px rgba(40,30,90,.10)}
+.seg button .cnt{font-size:11px;color:var(--muted);margin-left:3px;font-weight:700}
+.seg button.on .cnt{color:var(--purple-2)}
+.seg.mt{margin-top:12px}
+.item{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:12px 13px;margin-bottom:9px;box-shadow:0 4px 14px rgba(40,30,90,.05)}
+.item-main{display:flex;align-items:center;gap:11px;flex:1;min-width:0;text-align:left}
+.item .ico{width:42px;height:42px;border-radius:13px;background:#F3F0FE;display:grid;place-items:center;font-size:19px;flex:0 0 auto}
+.item .body{flex:1;min-width:0;display:block}
+.item .name{display:flex;align-items:center;gap:5px;font-size:14.5px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .meta{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .amt{display:block;text-align:right;flex:0 0 auto}
+.item .amt .v{font-size:14px;font-weight:800;letter-spacing:-.3px}
+.item .amt small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px;white-space:nowrap}
+.item.paused{opacity:.56}
+.badge.off{background:#F0EEF7;color:#8E8CA0;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;flex:0 0 auto}
+.switch{position:relative;width:42px;height:25px;flex:0 0 auto;display:inline-block;margin-left:2px}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;z-index:2;cursor:pointer}
+.switch .track{position:absolute;inset:0;background:#D9D6E6;border-radius:999px;transition:background .18s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .18s}
+.switch input:checked + .track{background:#6A52E8}
+.switch input:checked + .track::after{transform:translateX(17px)}
+/* ---------- ledger ---------- */
+.month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-radius:16px;padding:8px 10px;box-shadow:var(--shadow);margin-top:12px}
+.month-nav button.nav{width:38px;height:38px;border-radius:11px;background:#F4F2FB;display:grid;place-items:center;color:var(--ink-2);font-size:15px;flex:0 0 auto}
+.month-nav button.nav:active{background:#E9E5F8}
+.month-nav .cur{font-size:15.5px;font-weight:800;letter-spacing:-.4px;text-align:center;flex:1}
+.month-nav .now{font-size:11px;font-weight:700;color:var(--purple);background:var(--purple-soft);height:27px;padding:0 9px;border-radius:8px;margin-left:2px;flex:0 0 auto}
+.lsum{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:10px;padding:14px 4px}
+.lsum > div{text-align:center;position:relative}
+.lsum > div + div::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:1px;background:#F0EEF7}
+.lsum .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.lsum .v{font-size:15px;font-weight:800;letter-spacing:-.4px;margin-top:4px;white-space:nowrap}
+.lsum .v.inc{color:#2F7CE0}
+.lsum .v.exp{color:#E0455A}
+.amount-wrap{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#FAFAFD;border-radius:13px;padding:0 13px;height:52px}
+.amount-wrap:focus-within{border-color:#B9AAF7;background:#fff;box-shadow:0 0 0 3px rgba(120,95,240,.12)}
+.amount-wrap input{border:0;background:none;flex:1;min-width:0;height:100%;font-size:21px;font-weight:800;letter-spacing:-.7px;outline:none;padding:0}
+.amount-wrap .won{font-size:13.5px;font-weight:700;color:var(--muted);flex:0 0 auto}
+.input{width:100%;height:48px;border-radius:13px;border:1px solid var(--line);background:#FAFAFD;padding:0 13px;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.input:focus{border-color:#B9AAF7;background:#fff;box-shadow:0 0 0 3px rgba(120,95,240,.12)}
+select.input{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%238E8CA0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;
+}
+input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:36px;padding:0 13px;border-radius:999px;background:#F4F2FB;color:var(--ink-2);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px;letter-spacing:-.2px}
+.chip.on{background:var(--purple);color:#fff;box-shadow:0 4px 10px rgba(90,70,220,.25)}
+.quick-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.quick-title h2{font-size:15px;font-weight:800;letter-spacing:-.4px}
+.quick-title span{font-size:11.5px;color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 18px;border-radius:14px;font-size:15px;font-weight:800;background:var(--purple);color:#fff;box-shadow:0 8px 18px rgba(90,70,220,.26);letter-spacing:-.3px;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--purple-soft);color:var(--purple);box-shadow:none}
+.btn.line{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.danger{background:#FFEDED;color:#D93B3B;box-shadow:none}
+.btn.block{width:100%}
+.btn.sm{height:36px;font-size:12.5px;padding:0 13px;border-radius:11px;box-shadow:0 5px 12px rgba(90,70,220,.22)}
+.day-group{background:#fff;border-radius:16px;padding:4px 14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(40,30,90,.05)}
+.day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);padding:11px 0 9px;border-bottom:1px dashed #EFEDF6}
+.day-head .d{font-weight:800;color:var(--ink-2)}
+.day-head .s{font-weight:600;font-size:11px;white-space:nowrap}
+.tx{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #F5F3FA;width:100%;text-align:left}
+.tx:last-child{border-bottom:0}
+.tx .ico{width:33px;height:33px;border-radius:10px;background:#F5F3FC;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.tx .t-body{flex:1;min-width:0;display:block}
+.tx .t-name{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .t-meta{display:block;font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .t-amt{font-size:13.5px;font-weight:800;flex:0 0 auto;letter-spacing:-.3px}
+.tx .t-amt.exp{color:#E0455A}
+.tx .t-amt.inc{color:#2F7CE0}
+/* ---------- empty ---------- */
+.empty{border:1.5px dashed #DCD7EC;border-radius:18px;background:#FBFAFE;padding:26px 18px;text-align:center}
+.empty .emoji{font-size:34px;line-height:1}
+.empty h3{font-size:15px;font-weight:800;margin:11px 0 7px;letter-spacing:-.4px}
+.empty p{font-size:12.5px;color:var(--muted);margin:0 0 17px;line-height:1.65}
+.empty .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* ---------- tabbar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;z-index:30;padding-bottom:env(safe-area-inset-bottom);background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #E9E7F1}
+.tabbar-in{display:grid;grid-template-columns:repeat(3,1fr);height:62px}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:800;color:#9A97AC;letter-spacing:-.2px}
+.tabbar button.on{color:var(--purple)}
+.tabbar svg{width:23px;height:23px}
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.open{display:block}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(20,16,40,.46);animation:fade .2s ease}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;animation:up .24s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{transform:translateY(26px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet-grab{width:40px;height:4px;border-radius:2px;background:#E3DFEF;margin:0 auto 6px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 2px}
+.sheet-head h2{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.sheet-head .x{width:34px;height:34px;border-radius:50%;background:#F3F1FA;color:#7A7790;font-size:14px;display:grid;place-items:center}
+.field{margin-top:14px}
+.field > label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:7px;letter-spacing:-.2px}
+.field-row{display:flex;gap:9px}
+.field-row > .field{flex:1;min-width:0}
+.active-row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;background:#F7F5FE;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:700;letter-spacing:-.2px}
+.active-row .switch{margin-left:0}
+.sheet-actions{display:flex;gap:9px;margin-top:20px;padding-bottom:4px}
+.sheet-actions .btn{flex:1}
+.sheet-actions .btn.danger{flex:0 0 96px}
+.help{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px}
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:#2B2740;color:#fff;font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:88vw;text-align:center;letter-spacing:-.2px;box-shadow:0 10px 24px rgba(20,16,40,.28)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* ---------- misc ---------- */
+.warn{background:#FFF6E6;border:1px solid #F6E0B4;color:#8A5A12;font-size:12px;line-height:1.6;border-radius:13px;padding:11px 13px;margin-top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-brand">
+        <span class="brand-en">MoneyLog</span>
+        <h1>머니로그</h1>
+      </div>
+      <div class="hero-actions">
+        <button class="pill-btn" data-act="export" aria-label="JSON 백업 내보내기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+          내보내기
+        </button>
+        <button class="pill-btn" data-act="import" aria-label="JSON 백업 불러오기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>
+          불러오기
+        </button>
+      </div>
+    </div>
+    <p id="heroSub">이번 달 고정비와 지출을 한눈에</p>
+  </header>
+
+  <main class="view" id="view" role="main"></main>
+
+  <nav class="tabbar" aria-label="탭 이동">
+    <div class="tabbar-in">
+      <button data-act="tab" data-tab="dash" aria-label="한눈에">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+        한눈에
+      </button>
+      <button data-act="tab" data-tab="fixed" aria-label="고정비">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="5" width="18.8" height="14" rx="3.2"/><path d="M2.6 9.8h18.8"/><path d="M6.2 14.7h3.6"/></svg>
+        고정비
+      </button>
+      <button data-act="tab" data-tab="ledger" aria-label="가계부">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h11"/><path d="M9 12h11"/><path d="M9 17.5h11"/><circle cx="4.6" cy="6.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.6" cy="17.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+        가계부
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- 고정비 추가/수정 시트 -->
+<div class="sheet" id="fixedSheet" aria-hidden="true">
+  <div class="sheet-backdrop" data-act="sheet-close"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="fsTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 id="fsTitle">고정비 추가</h2>
+      <button type="button" class="x" data-act="sheet-close" aria-label="닫기">✕</button>
+    </div>
+    <form id="fixedForm" novalidate>
+      <input type="hidden" id="fsId" />
+      <div class="field">
+        <label for="fsName">이름</label>
+        <input class="input" id="fsName" maxlength="40" placeholder="예: 유튜브 프리미엄" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>구분</label>
+        <div class="seg" id="fsTypeSeg">
+          <button type="button" data-type="sub">정기 구독</button>
+          <button type="button" data-type="tel">통신비</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fsCat">카테고리</label>
+        <select class="input" id="fsCat"></select>
+      </div>
+      <div class="field">
+        <label for="fsAmount">금액</label>
+        <div class="amount-wrap">
+          <input id="fsAmount" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="금액" />
+          <span class="won">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>결제 주기</label>
+        <div class="seg" id="fsCycleSeg">
+          <button type="button" data-cycle="monthly">매월</button>
+          <button type="button" data-cycle="yearly">매년</button>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field" id="fsPayMonthField">
+          <label for="fsPayMonth">결제 월</label>
+          <select class="input" id="fsPayMonth"></select>
+        </div>
+        <div class="field">
+          <label for="fsPayDay">결제일</label>
+          <select class="input" id="fsPayDay"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fsMemo">메모</label>
+        <input class="input" id="fsMemo" maxlength="60" placeholder="예: 선택약정 25% 할인" autocomplete="off" />
+      </div>
+      <div class="active-row">
+        <span id="fsActiveLabel">결제 중</span>
+        <label class="switch">
+          <input type="checkbox" id="fsActive" checked aria-labelledby="fsActiveLabel" />
+          <span class="track"></span>
+        </label>
+      </div>
+      <p class="help">일시중지로 바꾸면 합계와 다음 결제일 계산에서 빠져요.</p>
+      <div class="sheet-actions">
+        <button type="button" class="btn danger" id="fsDelete">삭제</button>
+        <button type="submit" class="btn">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 가계부 내역 수정 시트 -->
+<div class="sheet" id="ledgerSheet" aria-hidden="true">
+  <div class="sheet-backdrop" data-act="sheet-close"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="lsTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 id="lsTitle">내역 수정</h2>
+      <button type="button" class="x" data-act="sheet-close" aria-label="닫기">✕</button>
+    </div>
+    <form id="ledgerForm" novalidate>
+      <input type="hidden" id="lsId" />
+      <div class="field">
+        <label>구분</label>
+        <div class="seg" id="lsTypeSeg">
+          <button type="button" data-ltype="expense">지출</button>
+          <button type="button" data-ltype="income">수입</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="lsAmount">금액</label>
+        <div class="amount-wrap">
+          <input id="lsAmount" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="금액" />
+          <span class="won">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="lsTitle2">내용</label>
+        <input class="input" id="lsTitle2" maxlength="40" placeholder="예: 점심 김치찌개" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>카테고리</label>
+        <div class="chips" id="lsCats"></div>
+      </div>
+      <div class="field">
+        <label for="lsDate">날짜</label>
+        <input class="input" type="date" id="lsDate" />
+      </div>
+      <div class="field">
+        <label for="lsMemo">메모</label>
+        <input class="input" id="lsMemo" maxlength="60" placeholder="선택" autocomplete="off" />
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn danger" id="lsDelete">삭제</button>
+        <button type="submit" class="btn">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept=".json,application/json" hidden />
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="app"><p style="padding:20px">이 앱을 쓰려면 브라우저의 자바스크립트를 켜 주세요.</p></div></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= constants ================= */
+  var STORAGE_KEY = 'moneyTracker.v2';
+  var FIXED_CATS = {
+    sub: ['OTT·음악', '멤버십·클라우드', '기타'],
+    tel: ['통신·인터넷', '기타']
+  };
+  var CAT_ICON = {
+    'OTT·음악': '🎬',
+    '멤버십·클라우드': '⭐',
+    '통신·인터넷': '📶',
+    '기타': '🧾',
+    '식비': '🍚',
+    '카페·간식': '☕',
+    '교통·주유': '🚌',
+    '쇼핑': '🛍️',
+    '캠핑·취미': '🏕️',
+    '경조사': '💐',
+    '월급·부수입': '💰',
+    '📌': '📌'
+  };
+  var EXP_CATS = ['식비', '카페·간식', '교통·주유', '쇼핑', '캠핑·취미', '경조사', '기타'];
+  var INC_CATS = ['월급·부수입', '기타'];
+  var BAR_COLORS = ['#6A52E8', '#8C7BF2', '#E86A8B', '#F2A65A', '#4FB3A8', '#7C8CE8'];
+  var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+  /* ================= dom helpers ================= */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(n) {
+    var v = Math.round(Number(n) || 0);
+    return v.toLocaleString('ko-KR');
+  }
+  function won(n) { return fmt(n) + '원'; }
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ================= date helpers ================= */
+  function todayDate() {
+    var d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseKey(s) {
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return null;
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    if (!y || !m || !d) return null;
+    return new Date(y, m - 1, d);
+  }
+  function monthKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
+  function currentMonthKey() { return monthKey(new Date()); }
+  function daysInMonth(y, m0) { return new Date(y, m0 + 1, 0).getDate(); }
+  function diffDays(a, b) {
+    var t1 = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    var t2 = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((t2 - t1) / 86400000);
+  }
+
+  function nextPayDateOf(it, from) {
+    from = from || todayDate();
+    if (it.cycle === 'yearly') {
+      var pm = clamp(Number(it.payMonth) || 1, 1, 12) - 1;
+      var y = from.getFullYear();
+      var d1 = new Date(y, pm, Math.min(Number(it.payDay) || 1, daysInMonth(y, pm)));
+      if (diffDays(from, d1) < 0) {
+        d1 = new Date(y + 1, pm, Math.min(Number(it.payDay) || 1, daysInMonth(y + 1, pm)));
+      }
+      return d1;
+    }
+    var m = from.getMonth();
+    var day = Math.min(Number(it.payDay) || 1, daysInMonth(from.getFullYear(), m));
+    var cand = new Date(from.getFullYear(), m, day);
+    if (diffDays(from, cand) >= 0) return cand;
+    var m2 = m + 1;
+    var y2 = from.getFullYear() + Math.floor(m2 / 12);
+    m2 = m2 % 12;
+    return new Date(y2, m2, Math.min(Number(it.payDay) || 1, daysInMonth(y2, m2)));
+  }
+
+  function ddayLabel(days) {
+    if (days <= 0) return '오늘';
+    if (days === 1) return '내일';
+    return 'D-' + days;
+  }
+
+  /* ================= state ================= */
+  var state = { fixed: [], ledger: [] };
+  var storageOK = true;
+  var ui = {
+    tab: 'dash',
+    ledgerMonth: currentMonthKey(),
+    fixedType: 'all',
+    fixedCat: 'all'
+  };
+  var draft = {
+    type: 'expense',
+    amount: '',
+    title: '',
+    category: '식비',
+    date: dateKey(todayDate()),
+    memo: ''
+  };
+  var editingFixedId = null;
+  var sheetFixedType = 'sub';
+  var sheetFixedCycle = 'monthly';
+  var editingLedgerId = null;
+  var sheetLedgerType = 'expense';
+  var sheetLedgerCat = '식비';
+
+  function uid() {
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    } catch (e) { /* file:// 등에서 막힐 수 있음 */ }
+    return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function testStorage() {
+    try {
+      var k = '__mt_test__';
+      window.localStorage.setItem(k, '1');
+      window.localStorage.removeItem(k);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function normFixed(x) {
+    if (!x || typeof x !== 'object') return null;
+    var name = String(x.name == null ? '' : x.name).trim();
+    if (!name) return null;
+    return {
+      id: String(x.id || uid()),
+      name: name.slice(0, 40),
+      type: x.type === 'tel' ? 'tel' : 'sub',
+      category: String(x.category || '기타').slice(0, 20),
+      amount: Math.max(0, Math.round(Number(x.amount) || 0)),
+      cycle: x.cycle === 'yearly' ? 'yearly' : 'monthly',
+      payDay: clamp(Math.round(Number(x.payDay) || 1), 1, 31),
+      payMonth: clamp(Math.round(Number(x.payMonth) || 1), 1, 12),
+      memo: String(x.memo == null ? '' : x.memo).slice(0, 60),
+      active: x.active !== false
+    };
+  }
+
+  function normEntry(x) {
+    if (!x || typeof x !== 'object') return null;
+    var d = parseKey(x.date);
+    if (!d) return null;
+    var amount = Math.round(Number(x.amount) || 0);
+    if (!(amount > 0)) return null;
+    return {
+      id: String(x.id || uid()),
+      type: x.type === 'income' ? 'income' : 'expense',
+      category: String(x.category || '기타').slice(0, 20),
+      title: String(x.title || x.name || '내역').slice(0, 40),
+      amount: amount,
+      date: dateKey(d),
+      memo: String(x.memo == null ? '' : x.memo).slice(0, 60),
+      ts: Number(x.ts) || 0
+    };
+  }
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return;
+      state.fixed = Array.isArray(d.fixed) ? d.fixed.map(normFixed).filter(Boolean) : [];
+      state.ledger = Array.isArray(d.ledger) ? d.ledger.map(normEntry).filter(Boolean) : [];
+    } catch (e) {
+      state.fixed = [];
+      state.ledger = [];
+    }
+  }
+
+  function save() {
+    if (!storageOK) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        v: 2,
+        savedAt: new Date().toISOString(),
+        fixed: state.fixed,
+        ledger: state.ledger
+      }));
+    } catch (e) {
+      storageOK = false;
+      toast('저장 공간이 부족해 저장하지 못했어요');
+    }
+  }
+
+  /* ================= calculations ================= */
+  function activeFixed() { return state.fixed.filter(function (i) { return i.active; }); }
+  function monthlyCost(it) { return it.cycle === 'yearly' ? it.amount / 12 : it.amount; }
+  function monthlyFixedTotal(list) {
+    return (list || activeFixed()).reduce(function (s, i) { return s + monthlyCost(i); }, 0);
+  }
+  function annualFixedTotal(list) {
+    return (list || activeFixed()).reduce(function (s, i) {
+      return s + (i.cycle === 'yearly' ? i.amount : i.amount * 12);
+    }, 0);
+  }
+  function entriesForMonth(mk) {
+    return state.ledger.filter(function (e) { return e.date.slice(0, 7) === mk; });
+  }
+  function sumBy(list, type) {
+    return list.filter(function (e) { return e.type === type; })
+      .reduce(function (s, e) { return s + e.amount; }, 0);
+  }
+  function upcomingList(limit) {
+    var today = todayDate();
+    return activeFixed().map(function (i) {
+      var d = nextPayDateOf(i, today);
+      return { item: i, date: d, days: diffDays(today, d) };
+    }).sort(function (a, b) {
+      if (a.days !== b.days) return a.days - b.days;
+      return b.item.amount - a.item.amount;
+    }).slice(0, limit || 5);
+  }
+  function categoryBreakdown(mk) {
+    var map = {};
+    entriesForMonth(mk).forEach(function (e) {
+      if (e.type !== 'expense') return;
+      map[e.category] = (map[e.category] || 0) + e.amount;
+    });
+    var arr = Object.keys(map).map(function (k) { return { cat: k, amount: map[k] }; })
+      .sort(function (a, b) { return b.amount - a.amount; });
+    var total = arr.reduce(function (s, x) { return s + x.amount; }, 0);
+    if (arr.length > 5) {
+      var rest = arr.slice(5).reduce(function (s, x) { return s + x.amount; }, 0);
+      arr = arr.slice(0, 5);
+      if (rest > 0) arr.push({ cat: '그 외', amount: rest });
+    }
+    return { list: arr, total: total };
+  }
+  function catsFor(type) { return type === 'income' ? INC_CATS : EXP_CATS; }
+  function typeLabel(t) { return t === 'tel' ? '통신비' : '정기 구독'; }
+  function cycleText(it) {
+    return it.cycle === 'yearly'
+      ? '매년 ' + (it.payMonth || 1) + '월 ' + it.payDay + '일'
+      : '매월 ' + it.payDay + '일';
+  }
+
+  /* ================= format amount input ================= */
+  function formatAmountValue(raw) {
+    var digits = String(raw == null ? '' : raw).replace(/[^\d]/g, '').slice(0, 12);
+    digits = digits.replace(/^0+(?=\d)/, '');
+    if (!digits) return '';
+    return Number(digits).toLocaleString('en-US');
+  }
+  function parseAmount(v) {
+    var n = Number(String(v == null ? '' : v).replace(/[^\d]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function bindAmountInput(el) {
+    if (!el || el.dataset.amountBound === '1') return;
+    el.dataset.amountBound = '1';
+    el.addEventListener('input', function () {
+      var raw = el.value;
+      var caret = typeof el.selectionStart === 'number' ? el.selectionStart : raw.length;
+      var digitsLeft = raw.slice(0, caret).replace(/[^\d]/g, '').length;
+      var out = formatAmountValue(raw);
+      el.value = out;
+      var pos = 0, count = 0;
+      while (pos < out.length && count < digitsLeft) {
+        if (out.charAt(pos) >= '0' && out.charAt(pos) <= '9') count++;
+        pos++;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+      el.dispatchEvent(new CustomEvent('amountchange', { bubbles: true }));
+    });
+  }
+
+  /* ================= render: dashboard ================= */
+  function statCard(label, value, sub) {
+    return '<div class="stat">' +
+      '<div class="label">' + esc(label) + '</div>' +
+      '<div class="value">' + esc(value) + '</div>' +
+      '<div class="sub">' + esc(sub) + '</div>' +
+      '</div>';
+  }
+
+  function upcomingRows(list) {
+    if (!list.length) {
+      return '<div class="dark-empty">등록된 정기결제가 없어요<br><span>고정비 탭에서 구독·통신비를 추가해 보세요</span></div>';
+    }
+    return list.map(function (r) {
+      var cls = r.days <= 0 ? ' today' : (r.days <= 3 ? ' soon' : '');
+      return '<div class="pay-row">' +
+        '<div class="pay-ico">' + (CAT_ICON[r.item.category] || '🧾') + '</div>' +
+        '<div class="pay-body">' +
+          '<div class="pay-name">' + esc(r.item.name) + '</div>' +
+          '<div class="pay-sub">' + (r.date.getMonth() + 1) + '월 ' + r.date.getDate() + '일 · ' + typeLabel(r.item.type) + '</div>' +
+        '</div>' +
+        '<div class="pay-right">' +
+          '<div class="pay-amt">' + won(r.item.amount) + '</div>' +
+          '<span class="dday' + cls + '">' + ddayLabel(r.days) + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function dashHTML() {
+    var today = todayDate();
+    var active = activeFixed();
+    var monthly = monthlyFixedTotal(active);
+    var annual = annualFixedTotal(active);
+    var subCnt = active.filter(function (i) { return i.type === 'sub'; }).length;
+    var telCnt = active.length - subCnt;
+
+    var mk = currentMonthKey();
+    var monthEntries = entriesForMonth(mk);
+    var exp = sumBy(monthEntries, 'expense');
+    var inc = sumBy(monthEntries, 'income');
+    var expCnt = monthEntries.filter(function (e) { return e.type === 'expense'; }).length;
+    var incCnt = monthEntries.filter(function (e) { return e.type === 'income'; }).length;
+    var balance = inc - exp;
+    var withFixed = inc - exp - Math.round(monthly);
+
+    var up = upcomingList(5);
+    var cat = categoryBreakdown(mk);
+    var maxAmt = cat.list.length ? cat.list[0].amount : 0;
+
+    var bars = '';
+    if (cat.total > 0) {
+      bars = cat.list.map(function (x, idx) {
+        var pct = maxAmt ? Math.round((x.amount / cat.total) * 100) : 0;
+        var w = maxAmt ? Math.max(4, Math.round((x.amount / maxAmt) * 100)) : 0;
+        return '<div class="bar-row">' +
+          '<div class="bar-top">' +
+            '<span class="cat">' + (CAT_ICON[x.cat] || '📌') + ' ' + esc(x.cat) + '</span>' +
+            '<span class="num">' + won(x.amount) + '<b>' + pct + '%</b></span>' +
+          '</div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%;background:' + BAR_COLORS[idx % BAR_COLORS.length] + '"></div></div>' +
+        '</div>';
+      }).join('');
+    } else {
+      bars = '<div class="cat-empty">이번 달 지출 내역이 없어요.<br>가계부 탭에서 지출을 기록해 보세요.</div>';
+    }
+
+    var warn = storageOK ? '' : '<div class="warn">이 브라우저에서는 자동 저장이 막혀 있어요. 시크릿 모드를 끄거나 다른 브라우저로 열어 주세요. (입력한 내용은 창을 닫으면 사라질 수 있어요)</div>';
+
+    return warn +
+      '<div class="grid2">' +
+        statCard('월 고정비', won(monthly), '구독 ' + subCnt + '건 · 통신비 ' + telCnt + '건') +
+        statCard('연간 예상', won(annual), '앞으로 12개월 기준') +
+        statCard('이번 달 지출', won(exp), '고정비 포함 ' + won(exp + Math.round(monthly))) +
+        statCard('이번 달 수입', won(inc), '가계부 ' + incCnt + '건 기록') +
+      '</div>' +
+
+      '<div class="sec"><h2>다가오는 결제</h2>' +
+        '<button class="link" data-act="tab" data-tab="fixed">전체 보기 ›</button></div>' +
+      '<div class="dark-card">' +
+        '<div class="dark-head"><span>오늘 ' + (today.getMonth() + 1) + '월 ' + today.getDate() + '일 기준</span>' +
+        '<b>' + (up.length ? up[0].item.name + ' ' + ddayLabel(up[0].days) : '결제 예정 없음') + '</b></div>' +
+        upcomingRows(up) +
+      '</div>' +
+
+      '<div class="card" style="margin-top:10px">' +
+        '<div class="bal-wrap">' +
+          '<div>' +
+            '<div class="bal-label">이번 달 잔액</div>' +
+            '<div class="bal' + (balance < 0 ? ' neg' : '') + '">' + won(balance) + '</div>' +
+          '</div>' +
+          '<div class="bal-side">고정비까지 더하면<br><b>' + won(withFixed) + '</b></div>' +
+        '</div>' +
+        '<p class="note">가계부에 적은 수입에서 지출을 뺀 금액이에요. 고정비는 자동으로 더해지지 않아요.</p>' +
+      '</div>' +
+
+      '<div class="sec"><h2>카테고리별 지출</h2>' +
+        '<button class="link" data-act="tab" data-tab="ledger">가계부 ›</button></div>' +
+      '<div class="card">' + bars +
+        '<p class="note">' + (today.getMonth() + 1) + '월 가계부 지출 기준 · 총 ' + won(cat.total) + '</p>' +
+      '</div>' +
+
+      '<p class="note" style="text-align:center;margin:18px 8px 8px">입력한 내용은 이 브라우저에 자동 저장됩니다. 기기를 바꾸기 전에는 상단 <b>내보내기</b>로 백업해 두세요.</p>';
+  }
+
+  /* ================= render: fixed ================= */
+  function fixedItemHTML(it) {
+    var d = nextPayDateOf(it, todayDate());
+    var days = diffDays(todayDate(), d);
+    var nextTxt = it.active
+      ? ddayLabel(days) + ' · ' + (d.getMonth() + 1) + '/' + d.getDate()
+      : '일시중지';
+    var amtTxt = (it.cycle === 'yearly' ? '연 ' : '월 ') + won(it.amount);
+    return '<div class="item' + (it.active ? '' : ' paused') + '">' +
+      '<button class="item-main" data-act="fixed-edit" data-id="' + esc(it.id) + '">' +
+        '<span class="ico">' + (CAT_ICON[it.category] || '🧾') + '</span>' +
+        '<span class="body">' +
+          '<span class="name">' + esc(it.name) + (it.active ? '' : '<span class="badge off">일시중지</span>') + '</span>' +
+          '<span class="meta">' + typeLabel(it.type) + ' · ' + esc(cycleText(it)) + '</span>' +
+        '</span>' +
+        '<span class="amt"><span class="v">' + amtTxt + '</span><small>' + esc(nextTxt) + '</small></span>' +
+      '</button>' +
+      '<label class="switch" aria-label="' + esc(it.name) + ' 결제 중 전환">' +
+        '<input type="checkbox" data-switch="' + esc(it.id) + '"' + (it.active ? ' checked' : '') + ' />' +
+        '<span class="track"></span>' +
+      '</label>' +
+    '</div>';
+  }
+
+  function fixedHTML() {
+    var active = activeFixed();
+    var monthly = monthlyFixedTotal(active);
+    var annual = annualFixedTotal(active);
+
+    var counts = {
+      all: state.fixed.length,
+      sub: state.fixed.filter(function (i) { return i.type === 'sub'; }).length,
+      tel: state.fixed.filter(function (i) { return i.type === 'tel'; }).length
+    };
+
+    var list = state.fixed.filter(function (i) {
+      if (ui.fixedType !== 'all' && i.type !== ui.fixedType) return false;
+      if (ui.fixedCat !== 'all' && i.category !== ui.fixedCat) return false;
+      return true;
+    }).sort(function (a, b) {
+      if (a.active !== b.active) return a.active ? -1 : 1;
+      var da = nextPayDateOf(a, todayDate()).getTime();
+      var db = nextPayDateOf(b, todayDate()).getTime();
+      if (da !== db) return da - db;
+      return String(a.name).localeCompare(String(b.name), 'ko');
+    });
+
+    var catOptions = ['<option value="all">전체 카테고리</option>'];
+    ['OTT·음악', '멤버십·클라우드', '통신·인터넷', '기타'].forEach(function (c) {
+      catOptions.push('<option value="' + c + '"' + (ui.fixedCat === c ? ' selected' : '') + '>' + c + '</option>');
+    });
+
+    var body;
+    if (!state.fixed.length) {
+      body = '<div class="empty">' +
+        '<div class="emoji">📦</div>' +
+        '<h3>아직 등록된 고정비가 없어요</h3>' +
+        '<p>정기 구독과 통신비를 추가하면 월 합계와<br>다음 결제일을 자동으로 계산해 드려요.</p>' +
+        '<div class="row">' +
+          '<button class="btn" data-act="fixed-add">고정비 추가하기</button>' +
+          '<button class="btn ghost" data-act="seed-fixed">예시 데이터 채우기</button>' +
+        '</div>' +
+      '</div>';
+    } else if (!list.length) {
+      body = '<div class="empty">' +
+        '<div class="emoji">🔍</div>' +
+        '<h3>조건에 맞는 항목이 없어요</h3>' +
+        '<p>필터를 바꾸면 다른 고정비를 볼 수 있어요.</p>' +
+        '<div class="row"><button class="btn ghost" data-act="reset-filter">필터 초기화</button></div>' +
+      '</div>';
+    } else {
+      body = list.map(fixedItemHTML).join('');
+    }
+
+    return '<div class="card">' +
+        '<div class="sum-row">' +
+          '<div>' +
+            '<div class="label">월 고정비 합계</div>' +
+            '<div class="value">' + won(monthly) + '</div>' +
+            '<div class="sub">활성 ' + active.length + '건 · 연 ' + won(annual) + '</div>' +
+          '</div>' +
+          '<button class="btn sm" data-act="fixed-add">+ 추가</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="seg mt">' +
+        '<button class="' + (ui.fixedType === 'all' ? 'on' : '') + '" data-act="fixed-filter" data-filter="all">전체 <span class="cnt">' + counts.all + '</span></button>' +
+        '<button class="' + (ui.fixedType === 'sub' ? 'on' : '') + '" data-act="fixed-filter" data-filter="sub">구독 <span class="cnt">' + counts.sub + '</span></button>' +
+        '<button class="' + (ui.fixedType === 'tel' ? 'on' : '') + '" data-act="fixed-filter" data-filter="tel">통신비 <span class="cnt">' + counts.tel + '</span></button>' +
+      '</div>' +
+
+      '<div class="toolbar">' +
+        '<select class="input" id="fixedCatFilter" aria-label="카테고리 필터">' + catOptions.join('') + '</select>' +
+        '<button class="btn sm ghost" data-act="fixed-add" style="height:44px;border-radius:13px">+ 새 항목</button>' +
+      '</div>' +
+
+      '<div style="height:12px"></div>' +
+      body +
+
+      '<p class="note" style="text-align:center;margin:16px 6px 8px">연간 결제 항목은 12로 나눠 월 고정비에 반영돼요.</p>';
+  }
+
+  /* ================= render: ledger ================= */
+  function monthLabel(mk) {
+    var p = mk.split('-');
+    return Number(p[0]) + '년 ' + Number(p[1]) + '월';
+  }
+
+  function dayLabel(dateStr) {
+    var d = parseKey(dateStr);
+    if (!d) return dateStr;
+    var t = todayDate();
+    var diff = diffDays(d, t);
+    var prefix = '';
+    if (diff === 0) prefix = '오늘 · ';
+    else if (diff === 1) prefix = '어제 · ';
+    return prefix + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEKDAYS[d.getDay()] + ')';
+  }
+
+  function groupByDate(list) {
+    var map = {};
+    list.forEach(function (e) {
+      if (!map[e.date]) map[e.date] = [];
+      map[e.date].push(e);
+    });
+    return Object.keys(map).sort(function (a, b) { return b.localeCompare(a); }).map(function (date) {
+      return {
+        date: date,
+        items: map[date].slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); })
+      };
+    });
+  }
+
+  function txHTML(e) {
+    var sign = e.type === 'income' ? '+' : '−';
+    return '<button class="tx" data-act="ledger-edit" data-id="' + esc(e.id) + '">' +
+      '<span class="ico">' + (CAT_ICON[e.category] || '📌') + '</span>' +
+      '<span class="t-body">' +
+        '<span class="t-name">' + esc(e.title) + '</span>' +
+        '<span class="t-meta">' + esc(e.category) + (e.memo ? ' · ' + esc(e.memo) : '') + '</span>' +
+      '</span>' +
+      '<span class="t-amt ' + e.type + '">' + sign + won(e.amount) + '</span>' +
+    '</button>';
+  }
+
+  function groupHTML(g) {
+    var exp = sumBy(g.items, 'expense');
+    var inc = sumBy(g.items, 'income');
+    var parts = [];
+    if (inc > 0) parts.push('수입 +' + won(inc));
+    if (exp > 0) parts.push('지출 ' + won(exp));
+    return '<div class="day-group">' +
+      '<div class="day-head"><span class="d">' + esc(dayLabel(g.date)) + '</span><span class="s">' + esc(parts.join(' · ')) + '</span></div>' +
+      g.items.map(txHTML).join('') +
+    '</div>';
+  }
+
+  function quickAddHTML() {
+    var cats = catsFor(draft.type);
+    if (cats.indexOf(draft.category) < 0) draft.category = cats[0];
+    var chips = cats.map(function (c) {
+      return '<button class="chip' + (draft.category === c ? ' on' : '') + '" data-qa-cat="' + esc(c) + '">' +
+        (CAT_ICON[c] || '📌') + ' ' + esc(c) + '</button>';
+    }).join('');
+
+    return '<div class="card" style="margin-top:12px">' +
+      '<div class="quick-title"><h2>빠른 기록</h2><span>' + esc(monthLabel(ui.ledgerMonth)) + '</span></div>' +
+      '<div class="seg" id="qaType">' +
+        '<button type="button" data-qa-type="expense" class="' + (draft.type === 'expense' ? 'on' : '') + '">지출</button>' +
+        '<button type="button" data-qa-type="income" class="' + (draft.type === 'income' ? 'on' : '') + '">수입</button>' +
+      '</div>' +
+      '<div class="amount-wrap" style="margin-top:10px">' +
+        '<input id="qaAmount" inputmode="numeric" placeholder="0" value="' + esc(draft.amount) + '" aria-label="금액" autocomplete="off" />' +
+        '<span class="won">원</span>' +
+      '</div>' +
+      '<div class="field" style="margin-top:10px">' +
+        '<input class="input" id="qaTitle" maxlength="40" placeholder="내용 (예: 점심 김치찌개)" value="' + esc(draft.title) + '" autocomplete="off" aria-label="내용" />' +
+      '</div>' +
+      '<div class="chips" id="qaCats" style="margin-top:10px">' + chips + '</div>' +
+      '<div class="field-row" style="margin-top:2px">' +
+        '<div class="field"><input class="input" type="date" id="qaDate" value="' + esc(draft.date) + '" aria-label="날짜" /></div>' +
+        '<div class="field"><input class="input" id="qaMemo" maxlength="60" placeholder="메모 (선택)" value="' + esc(draft.memo) + '" autocomplete="off" aria-label="메모" /></div>' +
+      '</div>' +
+      '<button class="btn block" id="qaAdd" style="margin-top:12px">기록 추가하기</button>' +
+    '</div>';
+  }
+
+  function ledgerHTML() {
+    var mk = ui.ledgerMonth;
+    var parts = mk.split('-');
+    var y = Number(parts[0]), m = Number(parts[1]);
+    var list = entriesForMonth(mk);
+    var inc = sumBy(list, 'income');
+    var exp = sumBy(list, 'expense');
+    var groups = groupByDate(list);
+    var isNow = mk === currentMonthKey();
+
+    var listHTML = groups.length
+      ? groups.map(groupHTML).join('')
+      : '<div class="empty" style="margin-top:12px">' +
+          '<div class="emoji">🧾</div>' +
+          '<h3>' + y + '년 ' + m + '월 내역이 없어요</h3>' +
+          '<p>위에서 지출·수입을 바로 기록하거나<br>예시 내역으로 먼저 둘러볼 수 있어요.</p>' +
+          '<div class="row"><button class="btn ghost" data-act="seed-ledger">예시 내역 채우기</button></div>' +
+        '</div>';
+
+    return '<div class="month-nav">' +
+        '<button class="nav" data-act="month-prev" aria-label="이전 달">◀</button>' +
+        '<div class="cur">' + y + '년 ' + m + '월' + (isNow ? '' : '<span style="display:block;font-size:10.5px;color:#8E8CA0;font-weight:600;letter-spacing:0">이번 달 아님</span>') + '</div>' +
+        '<button class="nav" data-act="month-next" aria-label="다음 달">▶</button>' +
+      '</div>' +
+      (!isNow ? '<div style="text-align:right;margin-top:6px"><button class="now" style="height:28px;padding:0 10px;font-size:11px;font-weight:700;color:#5A45D4;background:#EFEBFE;border-radius:8px" data-act="month-now">이번 달로</button></div>' : '') +
+
+      '<div class="card lsum">' +
+        '<div><div class="k">수입</div><div class="v inc">' + won(inc) + '</div></div>' +
+        '<div><div class="k">지출</div><div class="v exp">' + won(exp) + '</div></div>' +
+        '<div><div class="k">잔액</div><div class="v"' + (inc - exp < 0 ? ' style="color:#D8455C"' : '') + '>' + won(inc - exp) + '</div></div>' +
+      '</div>' +
+
+      quickAddHTML() +
+
+      '<div class="sec"><h2>내역</h2><span style="font-size:11.5px;color:#8E8CA0;font-weight:600">' + list.length + '건 · 날짜순</span></div>' +
+      listHTML;
+  }
+
+  /* ================= render root ================= */
+  var TAB_SUB = {
+    dash: '이번 달 고정비와 지출을 한눈에',
+    fixed: '정기 구독과 통신비를 한곳에서',
+    ledger: '수입과 지출을 가볍게 기록해요'
+  };
+
+  function render() {
+    var view = $('#view');
+    if (!view) return;
+    if (ui.tab === 'fixed') view.innerHTML = fixedHTML();
+    else if (ui.tab === 'ledger') view.innerHTML = ledgerHTML();
+    else view.innerHTML = dashHTML();
+
+    $$('.tabbar button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.tab === ui.tab);
+    });
+    var sub = $('#heroSub');
+    if (sub) sub.textContent = TAB_SUB[ui.tab] || '';
+
+    if (ui.tab === 'ledger') bindQuickAdd();
+
+    var sel = $('#fixedCatFilter');
+    if (sel) {
+      sel.addEventListener('change', function () {
+        ui.fixedCat = sel.value || 'all';
+        render();
+      });
+    }
+  }
+
+  function setTab(tab) {
+    if (['dash', 'fixed', 'ledger'].indexOf(tab) < 0) return;
+    ui.tab = tab;
+    try { window.scrollTo(0, 0); } catch (e) { /* noop */ }
+    render();
+  }
+
+  /* ================= quick add ================= */
+  function bindQuickAdd() {
+    var amount = $('#qaAmount');
+    if (!amount) return;
+    bindAmountInput(amount);
+    amount.addEventListener('input', function () { draft.amount = amount.value; });
+    amount.addEventListener('amountchange', function () { draft.amount = amount.value; });
+
+    var title = $('#qaTitle');
+    if (title) {
+      title.addEventListener('input', function () { draft.title = title.value; });
+      title.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); addQuickEntry(); }
+      });
+    }
+    var memo = $('#qaMemo');
+    if (memo) memo.addEventListener('input', function () { draft.memo = memo.value; });
+
+    var date = $('#qaDate');
+    if (date) {
+      date.addEventListener('change', function () {
+        draft.date = date.value || dateKey(todayDate());
+      });
+    }
+
+    $$('#qaType button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        draft.type = b.dataset.qaType === 'income' ? 'income' : 'expense';
+        var cats = catsFor(draft.type);
+        if (cats.indexOf(draft.category) < 0) draft.category = cats[0];
+        render();
+      });
+    });
+
+    $$('#qaCats .chip').forEach(function (c) {
+      c.addEventListener('click', function () {
+        draft.category = c.dataset.qaCat;
+        $$('#qaCats .chip').forEach(function (x) { x.classList.toggle('on', x === c); });
+      });
+    });
+
+    var add = $('#qaAdd');
+    if (add) add.addEventListener('click', addQuickEntry);
+  }
+
+  function addQuickEntry() {
+    var amount = parseAmount(draft.amount);
+    var title = String(draft.title || '').trim();
+    if (!(amount > 0)) {
+      toast('금액을 입력해 주세요');
+      var a = $('#qaAmount');
+      if (a) a.focus();
+      return;
+    }
+    if (!title) {
+      toast('내용을 입력해 주세요');
+      var t = $('#qaTitle');
+      if (t) t.focus();
+      return;
+    }
+    var d = parseKey(draft.date) || todayDate();
+    var entry = normEntry({
+      id: uid(),
+      type: draft.type,
+      category: draft.category,
+      title: title,
+      amount: amount,
+      date: dateKey(d),
+      memo: draft.memo || '',
+      ts: Date.now()
+    });
+    if (!entry) { toast('내용을 확인해 주세요'); return; }
+    state.ledger.push(entry);
+    save();
+    draft.amount = '';
+    draft.title = '';
+    draft.memo = '';
+    draft.date = entry.date;
+    ui.ledgerMonth = entry.date.slice(0, 7);
+    render();
+    toast((entry.type === 'income' ? '수입 ' : '지출 ') + won(entry.amount) + ' 기록했어요');
+    var el = $('#qaAmount');
+    if (el) el.focus();
+  }
+
+  /* ================= fixed sheet ================= */
+  function fillFixedCats(type, selected) {
+    var sel = $('#fsCat');
+    if (!sel) return;
+    var cats = FIXED_CATS[type] || FIXED_CATS.sub;
+    sel.innerHTML = cats.map(function (c) {
+      return '<option value="' + esc(c) + '"' + (c === selected ? ' selected' : '') + '>' + esc(c) + '</option>';
+    }).join('');
+    if (selected && cats.indexOf(selected) < 0) {
+      sel.innerHTML += '<option value="' + esc(selected) + '" selected>' + esc(selected) + '</option>';
+    }
+  }
+
+  function paintFixedSegs() {
+    $$('#fsTypeSeg button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.type === sheetFixedType);
+    });
+    $$('#fsCycleSeg button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.cycle === sheetFixedCycle);
+    });
+    var pmField = $('#fsPayMonthField');
+    if (pmField) pmField.style.display = sheetFixedCycle === 'yearly' ? '' : 'none';
+  }
+
+  function openFixedSheet(id) {
+    var it = id ? state.fixed.filter(function (x) { return x.id === id; })[0] : null;
+    editingFixedId = it ? it.id : null;
+    var t = todayDate();
+
+    $('#fsTitle').textContent = it ? '고정비 수정' : '고정비 추가';
+    $('#fsName').value = it ? it.name : '';
+    sheetFixedType = it ? it.type : (ui.fixedType === 'tel' ? 'tel' : 'sub');
+    sheetFixedCycle = it ? it.cycle : 'monthly';
+    fillFixedCats(sheetFixedType, it ? it.category : FIXED_CATS[sheetFixedType][0]);
+    $('#fsAmount').value = it ? fmt(it.amount) : '';
+    $('#fsPayDay').value = String(it ? it.payDay : Math.min(t.getDate(), 28));
+    $('#fsPayMonth').value = String(it ? (it.payMonth || t.getMonth() + 1) : t.getMonth() + 1);
+    $('#fsMemo').value = it ? it.memo : '';
+    $('#fsActive').checked = it ? it.active !== false : true;
+    $('#fsDelete').style.display = it ? '' : 'none';
+    paintFixedSegs();
+    openSheet('fixedSheet');
+    setTimeout(function () { try { $('#fsName').focus(); } catch (e) { /* noop */ } }, 260);
+  }
+
+  function submitFixed(e) {
+    e.preventDefault();
+    var name = String($('#fsName').value || '').trim();
+    var amount = parseAmount($('#fsAmount').value);
+    var day = clamp(Number($('#fsPayDay').value) || 1, 1, 31);
+    var mon = clamp(Number($('#fsPayMonth').value) || 1, 1, 12);
+    var cat = $('#fsCat').value || FIXED_CATS[sheetFixedType][0];
+
+    if (!name) { toast('이름을 입력해 주세요'); $('#fsName').focus(); return; }
+    if (!(amount > 0)) { toast('금액을 입력해 주세요'); $('#fsAmount').focus(); return; }
+
+    var item = {
+      id: editingFixedId || uid(),
+      name: name.slice(0, 40),
+      type: sheetFixedType,
+      category: cat,
+      amount: amount,
+      cycle: sheetFixedCycle,
+      payDay: day,
+      payMonth: mon,
+      memo: String($('#fsMemo').value || '').trim().slice(0, 60),
+      active: $('#fsActive').checked
+    };
+
+    if (editingFixedId) {
+      state.fixed = state.fixed.map(function (x) { return x.id === editingFixedId ? item : x; });
+    } else {
+      state.fixed.push(item);
+    }
+    save();
+    closeSheets();
+    render();
+    toast(editingFixedId ? '수정했어요' : '고정비를 추가했어요');
+    editingFixedId = null;
+  }
+
+  /* ================= ledger sheet ================= */
+  function paintLedgerSheetCats() {
+    var box = $('#lsCats');
+    if (!box) return;
+    box.innerHTML = catsFor(sheetLedgerType).map(function (c) {
+      return '<button type="button" class="chip' + (sheetLedgerCat === c ? ' on' : '') + '" data-lcat="' + esc(c) + '">' +
+        (CAT_ICON[c] || '📌') + ' ' + esc(c) + '</button>';
+    }).join('');
+    $$('#lsTypeSeg button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.ltype === sheetLedgerType);
+    });
+  }
+
+  function openLedgerSheet(id) {
+    var it = id ? state.ledger.filter(function (x) { return x.id === id; })[0] : null;
+    editingLedgerId = it ? it.id : null;
+    sheetLedgerType = it ? it.type : 'expense';
+    sheetLedgerCat = it ? it.category : '식비';
+
+    $('#lsId').value = it ? it.id : '';
+    $('#lsTitle').textContent = it ? '내역 수정' : '내역 추가';
+    $('#lsAmount').value = it ? fmt(it.amount) : '';
+    $('#lsTitle2').value = it ? it.title : '';
+    $('#lsDate').value = it ? it.date : (ui.ledgerMonth === currentMonthKey() ? dateKey(todayDate()) : ui.ledgerMonth + '-01');
+    $('#lsMemo').value = it ? it.memo : '';
+    $('#lsDelete').style.display = it ? '' : 'none';
+    paintLedgerSheetCats();
+    openSheet('ledgerSheet');
+    setTimeout(function () { try { $('#lsAmount').focus(); } catch (e) { /* noop */ } }, 260);
+  }
+
+  function submitLedger(e) {
+    e.preventDefault();
+    var amount = parseAmount($('#lsAmount').value);
+    var title = String($('#lsTitle2').value || '').trim();
+    var d = parseKey($('#lsDate').value) || todayDate();
+    if (!(amount > 0)) { toast('금액을 입력해 주세요'); $('#lsAmount').focus(); return; }
+    if (!title) { toast('내용을 입력해 주세요'); $('#lsTitle2').focus(); return; }
+
+    var entry = {
+      id: editingLedgerId || uid(),
+      type: sheetLedgerType,
+      category: sheetLedgerCat,
+      title: title.slice(0, 40),
+      amount: amount,
+      date: dateKey(d),
+      memo: String($('#lsMemo').value || '').trim().slice(0, 60),
+      ts: editingLedgerId ? (state.ledger.filter(function (x) { return x.id === editingLedgerId; })[0] || {}).ts || Date.now() : Date.now()
+    };
+
+    if (editingLedgerId) {
+      state.ledger = state.ledger.map(function (x) { return x.id === editingLedgerId ? entry : x; });
+    } else {
+      state.ledger.push(entry);
+    }
+    save();
+    closeSheets();
+    ui.ledgerMonth = entry.date.slice(0, 7);
+    render();
+    toast(editingLedgerId ? '수정했어요' : '내역을 추가했어요');
+    editingLedgerId = null;
+  }
+
+  /* ================= sheets ================= */
+  function openSheet(id) {
+    var s = document.getElementById(id);
+    if (!s) return;
+    s.classList.add('open');
+    s.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheets() {
+    $$('.sheet.open').forEach(function (s) {
+      s.classList.remove('open');
+      s.setAttribute('aria-hidden', 'true');
+    });
+    document.body.style.overflow = '';
+    editingFixedId = null;
+    editingLedgerId = null;
+  }
+
+  /* ================= seed data ================= */
+  function seedFixed() {
+    var existing = state.fixed.length;
+    if (existing && !window.confirm('이미 ' + existing + '개의 고정비가 있어요. 예시 데이터를 추가할까요?')) return;
+    var t = todayDate();
+    var nextMonth = (t.getMonth() + 1) % 12 + 1;
+    var items = [
+      { name: '유튜브 프리미엄', type: 'sub', category: 'OTT·음악', amount: 14900, cycle: 'monthly', payDay: 15, memo: '가족 요금제 공유' },
+      { name: '넷플릭스 스탠다드', type: 'sub', category: 'OTT·음악', amount: 17000, cycle: 'monthly', payDay: 8, memo: '' },
+      { name: '멜론 스트리밍', type: 'sub', category: 'OTT·음악', amount: 10900, cycle: 'monthly', payDay: 22, memo: '' },
+      { name: '쿠팡 와우 멤버십', type: 'sub', category: '멤버십·클라우드', amount: 7890, cycle: 'monthly', payDay: 5, memo: '무료배송·쿠팡플레이 포함' },
+      { name: 'iCloud+ 200GB', type: 'sub', category: '멤버십·클라우드', amount: 3300, cycle: 'monthly', payDay: 1, memo: '' },
+      { name: '노션 플러스 (연간)', type: 'sub', category: '멤버십·클라우드', amount: 120000, cycle: 'yearly', payMonth: nextMonth, payDay: 20, memo: '연 결제 · 월 10,000원 환산' },
+      { name: '휴대폰 요금제 (5G)', type: 'tel', category: '통신·인터넷', amount: 69000, cycle: 'monthly', payDay: 25, memo: '선택약정 25% 할인 적용' },
+      { name: '인터넷 + IPTV', type: 'tel', category: '통신·인터넷', amount: 33000, cycle: 'monthly', payDay: 18, memo: '3년 약정' }
+    ];
+    var added = 0;
+    items.forEach(function (raw) {
+      var it = normFixed(raw);
+      if (!it) return;
+      var dup = state.fixed.some(function (x) { return x.name === it.name; });
+      if (dup) return;
+      it.id = uid();
+      state.fixed.push(it);
+      added++;
+    });
+    save();
+    ui.fixedType = 'all';
+    ui.fixedCat = 'all';
+    render();
+    toast(added ? '예시 고정비 ' + added + '개를 채웠어요' : '이미 예시 데이터가 있어요');
+  }
+
+  function seedLedger() {
+    var mk = currentMonthKey();
+    var existing = entriesForMonth(mk).length;
+    if (existing && !window.confirm(mk.split('-')[1] + '월에 이미 ' + existing + '건이 있어요. 예시 내역을 추가할까요?')) return;
+    var t = todayDate();
+    var y = t.getFullYear(), m0 = t.getMonth();
+    var dim = daysInMonth(y, m0);
+    var todayD = t.getDate();
+    function d(offset) {
+      var day = clamp(todayD - offset, 1, dim);
+      return y + '-' + pad2(m0 + 1) + '-' + pad2(day);
+    }
+    var rows = [
+      { type: 'income', category: '월급·부수입', title: '월급', amount: 3200000, date: d(0), memo: '급여' },
+      { type: 'expense', category: '식비', title: '점심 김치찌개', amount: 9000, date: d(0), memo: '' },
+      { type: 'expense', category: '카페·간식', title: '아메리카노', amount: 4500, date: d(0), memo: '' },
+      { type: 'expense', category: '교통·주유', title: '지하철 충전', amount: 30000, date: d(1), memo: '' },
+      { type: 'expense', category: '쇼핑', title: '생활용품 (세제·휴지)', amount: 23400, date: d(2), memo: '쿠팡' },
+      { type: 'expense', category: '식비', title: '주말 장보기', amount: 64800, date: d(3), memo: '이마트' },
+      { type: 'expense', category: '캠핑·취미', title: '캠핑 랜턴 건전지', amount: 12000, date: d(4), memo: '' }
+    ];
+    var added = 0;
+    rows.forEach(function (raw) {
+      var e = normEntry(raw);
+      if (!e) return;
+      var dup = state.ledger.some(function (x) { return x.date === e.date && x.title === e.title && x.amount === e.amount; });
+      if (dup) return;
+      e.id = uid();
+      e.ts = Date.now() + added;
+      state.ledger.push(e);
+      added++;
+    });
+    save();
+    ui.ledgerMonth = mk;
+    ui.tab = 'ledger';
+    render();
+    toast(added ? '예시 내역 ' + added + '건을 채웠어요' : '이미 예시 내역이 있어요');
+  }
+
+  /* ================= backup ================= */
+  function exportJSON() {
+    var data = {
+      app: 'money-tracker',
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      fixed: state.fixed,
+      ledger: state.ledger
+    };
+    try {
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '가계부-백업-' + dateKey(todayDate()) + '.json';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 1200);
+      toast('백업 파일을 내려받았어요');
+    } catch (e) {
+      toast('이 브라우저에서는 내보내기를 지원하지 않아요');
+    }
+  }
+
+  function importJSON(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var parsed;
+      try {
+        parsed = JSON.parse(String(reader.result || ''));
+      } catch (e) {
+        toast('백업 파일을 읽지 못했어요 (JSON 형식 아님)');
+        return;
+      }
+      var hasFixed = parsed && Array.isArray(parsed.fixed);
+      var hasLedger = parsed && Array.isArray(parsed.ledger);
+      if (!hasFixed && !hasLedger) {
+        toast('백업 파일 형식이 맞지 않아요');
+        return;
+      }
+      var fixed = hasFixed ? parsed.fixed.map(normFixed).filter(Boolean) : [];
+      var ledger = hasLedger ? parsed.ledger.map(normEntry).filter(Boolean) : [];
+      if (!fixed.length && !ledger.length) {
+        toast('불러올 내용이 없어요');
+        return;
+      }
+      if (state.fixed.length || state.ledger.length) {
+        var ok = window.confirm('지금 저장된 내용을 백업 파일 내용으로 바꿀까요?\n(고정비 ' + state.fixed.length + '건 · 내역 ' + state.ledger.length + '건이 사라져요)');
+        if (!ok) return;
+      }
+      state.fixed = fixed;
+      state.ledger = ledger;
+      save();
+      ui.ledgerMonth = currentMonthKey();
+      render();
+      toast('백업을 불러왔어요 (고정비 ' + fixed.length + '건 · 내역 ' + ledger.length + '건)');
+    };
+    reader.onerror = function () { toast('파일을 읽지 못했어요'); };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  /* ================= toast ================= */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2100);
+  }
+
+  /* ================= events ================= */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    switch (act) {
+      case 'tab': setTab(el.getAttribute('data-tab')); break;
+      case 'fixed-add': openFixedSheet(null); break;
+      case 'fixed-edit': openFixedSheet(el.getAttribute('data-id')); break;
+      case 'fixed-filter':
+        ui.fixedType = el.getAttribute('data-filter') || 'all';
+        render();
+        break;
+      case 'reset-filter':
+        ui.fixedType = 'all';
+        ui.fixedCat = 'all';
+        render();
+        break;
+      case 'seed-fixed': seedFixed(); break;
+      case 'seed-ledger': seedLedger(); break;
+      case 'ledger-edit': openLedgerSheet(el.getAttribute('data-id')); break;
+      case 'month-prev': shiftMonth(-1); break;
+      case 'month-next': shiftMonth(1); break;
+      case 'month-now': ui.ledgerMonth = currentMonthKey(); render(); break;
+      case 'sheet-close': closeSheets(); break;
+      case 'export': exportJSON(); break;
+      case 'import': {
+        var f = $('#importFile');
+        if (f) f.click();
+        break;
+      }
+    }
+  });
+
+  document.addEventListener('change', function (e) {
+    var id = e.target && e.target.getAttribute ? e.target.getAttribute('data-switch') : null;
+    if (!id) return;
+    var it = state.fixed.filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    it.active = !!e.target.checked;
+    save();
+    render();
+    toast(it.active ? '다시 결제 중으로 바꿨어요' : '일시중지했어요');
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if ($('.sheet.open')) closeSheets();
+    }
+  });
+
+  function shiftMonth(n) {
+    var p = ui.ledgerMonth.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1 + n, 1);
+    ui.ledgerMonth = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+    render();
+  }
+
+  /* ================= init ================= */
+  function init() {
+    storageOK = testStorage();
+    if (storageOK) loadState();
+
+    var daySel = $('#fsPayDay');
+    var opts = [];
+    for (var d = 1; d <= 31; d++) opts.push('<option value="' + d + '">' + d + '일</option>');
+    daySel.innerHTML = opts.join('');
+
+    var monSel = $('#fsPayMonth');
+    var mopts = [];
+    for (var m = 1; m <= 12; m++) mopts.push('<option value="' + m + '">' + m + '월</option>');
+    monSel.innerHTML = mopts.join('');
+
+    bindAmountInput($('#fsAmount'));
+    bindAmountInput($('#lsAmount'));
+
+    $('#fsTypeSeg').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-type]') : null;
+      if (!b) return;
+      sheetFixedType = b.getAttribute('data-type');
+      fillFixedCats(sheetFixedType, null);
+      paintFixedSegs();
+    });
+
+    $('#fsCycleSeg').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-cycle]') : null;
+      if (!b) return;
+      sheetFixedCycle = b.getAttribute('data-cycle');
+      paintFixedSegs();
+    });
+
+    $('#lsTypeSeg').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-ltype]') : null;
+      if (!b) return;
+      sheetLedgerType = b.getAttribute('data-ltype');
+      var cats = catsFor(sheetLedgerType);
+      if (cats.indexOf(sheetLedgerCat) < 0) sheetLedgerCat = cats[0];
+      paintLedgerSheetCats();
+    });
+
+    $('#lsCats').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-lcat]') : null;
+      if (!b) return;
+      sheetLedgerCat = b.getAttribute('data-lcat');
+      paintLedgerSheetCats();
+    });
+
+    $('#fixedForm').addEventListener('submit', submitFixed);
+    $('#ledgerForm').addEventListener('submit', submitLedger);
+
+    $('#fsDelete').addEventListener('click', function () {
+      if (!editingFixedId) return;
+      var it = state.fixed.filter(function (x) { return x.id === editingFixedId; })[0];
+      if (!it) return;
+      if (!window.confirm('"' + it.name + '"을(를) 삭제할까요?')) return;
+      state.fixed = state.fixed.filter(function (x) { return x.id !== editingFixedId; });
+      save();
+      closeSheets();
+      render();
+      toast('삭제했어요');
+    });
+
+    $('#lsDelete').addEventListener('click', function () {
+      if (!editingLedgerId) return;
+      var it = state.ledger.filter(function (x) { return x.id === editingLedgerId; })[0];
+      if (!it) return;
+      if (!window.confirm('"' + it.title + '" 내역을 삭제할까요?')) return;
+      state.ledger = state.ledger.filter(function (x) { return x.id !== editingLedgerId; });
+      save();
+      closeSheets();
+      render();
+      toast('삭제했어요');
+    });
+
+    $('#importFile').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      importJSON(f);
+    });
+
+    render();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
