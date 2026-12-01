@@ -3,7 +3,7 @@
 구독·통신비 같은 **고정비**와 매일의 **수입·지출**을 한 곳에서 보는 모바일 웹 앱입니다.
 설치 없이 브라우저에서 열면 바로 쓸 수 있고, 입력한 내용은 서버로 보내지 않고 그 브라우저의 `localStorage`에만 저장됩니다.
 
-- 앱 열기: https://9vsyj59fc7-web.github.io/moneylog/
+- 앱 열기: https://9vsyj59fc7-web.github.io/Moneylog/
 - 소스: `index.html` 단일 파일 (외부 CDN·라이브러리 없음)
 
 ## 기능
