@@ -25,6 +25,13 @@
 - 빠른 기록: 지출·수입 토글, 금액, 내용, 카테고리, 날짜, 메모
 - 날짜별 그룹 목록, 행을 눌러 수정·삭제
 
+### 내역 일괄 추가 (카드 문자·캡처 정리본)
+- 가계부 탭의 **내역 일괄 추가** 버튼 → 링크(`#import=…`)·코드(`ML1:…`)·JSON을 붙여넣으면 미리보기 후 한 번에 추가
+- `https://9vsyj59fc7-web.github.io/Moneylog/#import=…` 링크를 Safari로 열면 확인 시트가 바로 뜸
+- 페이로드: `{ transactions: [{ type, amount, title, category, date, memo? }], fixed: [{ name, kind, category, amount, cycle, day, month?, memo?, active }] }` (배열만, `{transactions:[…]}`만, `fixed`만도 가능)
+- 기존 내역·고정비는 지우지 않고 **뒤에 추가**되며, 추가·취소 후 주소의 해시는 자동으로 제거됨
+- 없는 카테고리는 `기타`로, 형식이 안 맞는 항목은 빼고 가져옴
+
 ### 저장 · 백업
 - 모든 변경은 자동으로 이 브라우저에 저장
 - 상단 **내보내기**(JSON) / **불러오기**로 기기·브라우저 간 이동

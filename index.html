@@ -255,6 +255,35 @@ input[type="date"].input{min-height:48px;line-height:1.2;font-size:15px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 body.sheet-open .toast{bottom:auto;top:calc(env(safe-area-inset-top) + 18px);transform:translate(-50%,-10px);background:#2B2740}
 body.sheet-open .toast.on{transform:translate(-50%,0)}
+/* ---------- bulk import ---------- */
+.import-cta{display:flex;align-items:center;gap:11px;width:100%;margin-top:10px;background:#fff;border-radius:16px;padding:13px 14px;box-shadow:var(--shadow);text-align:left}
+.import-cta:active{background:#FBFAFE}
+.import-cta .ico{width:38px;height:38px;border-radius:12px;background:var(--purple-soft);display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.import-cta .t{flex:1;min-width:0;display:block}
+.import-cta .t b{display:block;font-size:14px;font-weight:800;letter-spacing:-.3px}
+.import-cta .t small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.import-cta .chev{color:#B7B3C9;font-size:19px;font-weight:800;flex:0 0 auto}
+textarea.input{height:auto;min-height:88px;padding:11px 13px;line-height:1.5;resize:vertical;font-size:14px}
+.im-paste{display:flex;gap:8px;margin-top:9px}
+.im-sum{display:flex;gap:8px;background:#F7F5FE;border-radius:14px;padding:12px 13px;margin-top:14px}
+.im-sum > div{flex:1;min-width:0}
+.im-sum .k{font-size:11px;color:var(--muted);font-weight:700}
+.im-sum .v{font-size:14.5px;font-weight:800;letter-spacing:-.4px;margin-top:3px;white-space:nowrap}
+.im-sum .v.exp{color:#E0455A}
+.im-sum .v.inc{color:#2F7CE0}
+.im-list{max-height:38vh;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border-top:1px solid #F2F0F8}
+.im-row{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid #F5F3FA}
+.im-row .d{font-size:10.5px;font-weight:700;color:var(--muted);flex:0 0 46px}
+.im-row .n{flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}
+.im-row .c{font-size:10.5px;color:var(--muted);flex:0 0 auto;max-width:36%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.im-row .a{font-size:12.5px;font-weight:800;flex:0 0 auto;letter-spacing:-.3px}
+.im-row .a.exp{color:#E0455A}
+.im-row .a.inc{color:#2F7CE0}
+.im-msg{font-size:12.5px;color:var(--muted);line-height:1.65;padding:16px 4px;text-align:center}
+.im-msg.err{color:#C8423F}
+.im-total{font-size:13px;font-weight:800;letter-spacing:-.3px;margin:14px 2px 0}
+.im-sub{font-size:11.5px;font-weight:800;color:var(--ink-2);margin:14px 2px 0;letter-spacing:-.2px}
+.btn[disabled]{opacity:.42;box-shadow:none;pointer-events:none}
 /* ---------- misc ---------- */
 .warn{background:#FFF6E6;border:1px solid #F6E0B4;color:#8A5A12;font-size:12px;line-height:1.6;border-radius:13px;padding:11px 13px;margin-top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -422,6 +451,35 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
 </div>
 
 <input type="file" id="importFile" accept=".json,application/json" hidden />
+
+<!-- 내역 일괄 추가 시트 (#import= 링크 · ML1: 코드 · JSON) -->
+<div class="sheet" id="importSheet" aria-hidden="true">
+  <div class="sheet-backdrop" data-act="sheet-close"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="imTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 id="imTitle">내역 일괄 추가</h2>
+      <button type="button" class="x" data-act="sheet-close" aria-label="닫기">✕</button>
+    </div>
+    <div id="imInputWrap">
+      <div class="field">
+        <label for="imText">링크 · 코드 · JSON</label>
+        <textarea class="input" id="imText" rows="3" placeholder="https://9vsyj59fc7-web.github.io/Moneylog/#import=...&#10;ML1:...&#10;[{&quot;type&quot;:&quot;expense&quot;,&quot;amount&quot;:6500,&quot;title&quot;:&quot;스타벅스&quot;,&quot;category&quot;:&quot;카페·간식&quot;,&quot;date&quot;:&quot;2026-12-01&quot;}]" autocomplete="off" spellcheck="false"></textarea>
+        <div class="im-paste">
+          <button type="button" class="btn ghost sm" id="imPaste" style="height:40px;flex:1;border-radius:12px">클립보드에서 붙여넣기</button>
+          <button type="button" class="btn line sm" id="imClear" style="height:40px;border-radius:12px">지우기</button>
+        </div>
+      </div>
+    </div>
+    <div id="imPreview"></div>
+    <p class="help" id="imHelp">지금 있는 내역과 고정비는 그대로 두고 뒤에 더해요.</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn line" id="imCancel">취소</button>
+      <button type="button" class="btn" id="imAdd" disabled>추가하기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><div class="app"><p style="padding:20px">이 앱을 쓰려면 브라우저의 자바스크립트를 켜 주세요.</p></div></noscript>
 
@@ -1038,6 +1096,12 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
         '<div><div class="k">잔액</div><div class="v"' + (inc - exp < 0 ? ' style="color:#D8455C"' : '') + '>' + won(inc - exp) + '</div></div>' +
       '</div>' +
 
+      '<button class="import-cta" data-act="import-open" aria-label="내역 일괄 추가">' +
+        '<span class="ico">📥</span>' +
+        '<span class="t"><b>내역 일괄 추가</b><small>받은 링크·코드를 붙여넣어 한 번에 기록</small></span>' +
+        '<span class="chev">›</span>' +
+      '</button>' +
+
       quickAddHTML() +
 
       '<div class="sec"><h2>내역</h2><span style="font-size:11.5px;color:#8E8CA0;font-weight:600">' + list.length + '건 · 날짜순</span></div>' +
@@ -1322,7 +1386,9 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
     document.body.style.overflow = 'hidden';
   }
   function closeSheets() {
+    var importWasOpen = false;
     $$('.sheet.open').forEach(function (s) {
+      if (s.id === 'importSheet') importWasOpen = true;
       s.classList.remove('open');
       s.setAttribute('aria-hidden', 'true');
     });
@@ -1330,6 +1396,12 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
     document.body.classList.remove('sheet-open');
     editingFixedId = null;
     editingLedgerId = null;
+    // 일괄 추가 확인을 닫으면 취소로 보고 해시를 지운다 (새로고침 시 다시 뜨지 않게)
+    if (importWasOpen) {
+      importRows = [];
+      importFixedRows = [];
+      if (importMode === 'hash') clearImportHash();
+    }
   }
 
   /* ================= seed data ================= */
@@ -1473,6 +1545,371 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
     reader.readAsText(file, 'utf-8');
   }
 
+  /* ================= bulk import (#import= · ML1: · JSON) ================= */
+  var importRows = [];
+  var importFixedRows = [];
+  var importMode = 'code';
+  var lastImportHash = '';
+
+  // Base64URL → UTF-8 문자열 (한글이 깨지지 않도록 바이트 단위로 해독)
+  function b64UrlToUtf8(input) {
+    var s = String(input == null ? '' : input).replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, '');
+    if (!s) return null;
+    while (s.length % 4) s += '=';
+    var bin;
+    try { bin = window.atob(s); } catch (e) { return null; }
+    try {
+      if (typeof window.TextDecoder === 'function') {
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new window.TextDecoder('utf-8').decode(bytes);
+      }
+    } catch (e) { /* 아래 폴백으로 */ }
+    try {
+      return decodeURIComponent(bin.split('').map(function (c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+    } catch (e) { return bin; }
+  }
+
+  function importHashValue() {
+    var h = String(window.location.hash || '');
+    var i = h.toLowerCase().indexOf('import=');
+    if (i < 0) return '';
+    var v = h.slice(i + 7);
+    var amp = v.indexOf('&');
+    if (amp >= 0) v = v.slice(0, amp);
+    return v;
+  }
+
+  // 붙여넣은 글에서 실제 코드/JSON만 뽑아낸다 (링크·ML1:·순수 JSON 모두 허용)
+  function importPayloadText(raw) {
+    var t = String(raw == null ? '' : raw).replace(/^\uFEFF/, '').trim();
+    if (!t) return '';
+    var m = t.match(/#import=([^&\s"'<>]+)/i);
+    if (m) return m[1];
+    var k = t.toUpperCase().indexOf('ML1:');
+    if (k >= 0) return t.slice(k + 4).replace(/\s+/g, '');
+    if (/^#?import=/i.test(t)) return t.replace(/^#?import=/i, '').replace(/\s+/g, '');
+    if (/^[[{]/.test(t)) return t;
+    if (/^[A-Za-z0-9_\-+/=]+$/.test(t.replace(/\s+/g, ''))) return t.replace(/\s+/g, '');
+    return t;
+  }
+
+  function trimToJson(s) {
+    var str = String(s == null ? '' : s).replace(/^\uFEFF/, '').trim();
+    var i = str.search(/[[{]/);
+    if (i > 0) str = str.slice(i);
+    var j = Math.max(str.lastIndexOf(']'), str.lastIndexOf('}'));
+    if (j >= 0 && j < str.length - 1) str = str.slice(0, j + 1);
+    return str;
+  }
+
+  // 한 건을 가계부 항목으로 정리 (카테고리가 목록에 없으면 '기타')
+  function normImportRow(x) {
+    if (!x || typeof x !== 'object') return null;
+    var d = parseKey(x.date);
+    if (!d) return null;
+    var amount = Math.round(Number(String(x.amount == null ? '' : x.amount).replace(/[^\d.]/g, '')));
+    if (!(amount > 0)) return null;
+    var type = (x.type === 'income' || x.type === '수입') ? 'income' : 'expense';
+    var cats = catsFor(type);
+    var cat = String(x.category == null ? '' : x.category).trim();
+    if (cats.indexOf(cat) < 0) cat = '기타';
+    var title = String(x.title || x.name || x.memo || '').trim().slice(0, 40);
+    return {
+      type: type,
+      amount: amount,
+      title: title || '내역',
+      category: cat,
+      date: dateKey(d),
+      memo: String(x.memo == null ? '' : x.memo).trim().slice(0, 60)
+    };
+  }
+
+  function parseImportText(raw) {
+    var res = { ok: false, rows: [], fixed: [], skipped: 0, message: '' };
+    var payload = importPayloadText(raw);
+    if (!payload) {
+      res.message = '가져올 링크나 코드를 붙여넣어 주세요.';
+      return res;
+    }
+    var cands = [];
+    function push(v) { if (v && cands.indexOf(v) < 0) cands.push(v); }
+    push(payload);
+    push(b64UrlToUtf8(payload));
+    try {
+      var u = decodeURIComponent(payload);
+      if (u !== payload) { push(u); push(b64UrlToUtf8(u)); }
+    } catch (e) { /* noop */ }
+
+    var parsed = null;
+    for (var i = 0; i < cands.length && parsed === null; i++) {
+      var c = trimToJson(cands[i]);
+      if (!/^[[{]/.test(c)) continue;
+      try { parsed = JSON.parse(c); } catch (e) { parsed = null; }
+    }
+    if (parsed === null) {
+      res.message = '링크나 코드를 알아보지 못했어요. 채팅으로 받은 링크(#import=…)·코드(ML1:…)·JSON을 그대로 붙여넣어 주세요.';
+      return res;
+    }
+
+    var list = null, fixedList = null;
+    if (Array.isArray(parsed)) list = parsed;
+    else if (parsed && typeof parsed === 'object') {
+      if (Array.isArray(parsed.transactions)) list = parsed.transactions;
+      else if (Array.isArray(parsed.ledger)) list = parsed.ledger;
+      else if (Array.isArray(parsed.items)) list = parsed.items;
+      if (Array.isArray(parsed.fixed)) fixedList = parsed.fixed;
+      else if (Array.isArray(parsed.subscriptions)) fixedList = parsed.subscriptions;
+    }
+    if (!list && !fixedList) {
+      res.message = '가져올 내역(transactions)이나 고정비(fixed) 목록을 찾지 못했어요.';
+      return res;
+    }
+
+    (list || []).forEach(function (x) {
+      var r = normImportRow(x);
+      if (r) res.rows.push(r);
+      else res.skipped++;
+    });
+    (fixedList || []).forEach(function (x) {
+      var f = normImportFixed(x);
+      if (f) res.fixed.push(f);
+      else res.skipped++;
+    });
+    if (!res.rows.length && !res.fixed.length) {
+      res.message = '가져올 수 있는 내역이 없어요. 날짜(YYYY-MM-DD)와 금액을 확인해 주세요.';
+      return res;
+    }
+    res.ok = true;
+    return res;
+  }
+
+  // 고정비(구독·통신비) 한 건: { name, kind:'sub'|'telco', category, amount, cycle, day, month?, memo?, active }
+  function normImportFixed(x) {
+    if (!x || typeof x !== 'object') return null;
+    var name = String(x.name == null ? '' : x.name).trim();
+    if (!name) return null;
+    var amount = Math.round(Number(String(x.amount == null ? '' : x.amount).replace(/[^\d.]/g, '')));
+    if (!(amount > 0)) return null;
+    var kind = String(x.kind == null ? (x.type == null ? '' : x.type) : x.kind).toLowerCase();
+    var type = (kind === 'telco' || kind === 'tel' || kind === '통신비' || kind === '통신') ? 'tel' : 'sub';
+    var cats = FIXED_CATS[type] || FIXED_CATS.sub;
+    var cat = String(x.category == null ? '' : x.category).trim();
+    if (cats.indexOf(cat) < 0) cat = '기타';
+    var cycle = (x.cycle === 'yearly' || String(x.cycle || '') === '매년') ? 'yearly' : 'monthly';
+    var day = clamp(Math.round(Number(x.day != null ? x.day : x.payDay) || 1), 1, 31);
+    var month = clamp(Math.round(Number(x.month != null ? x.month : x.payMonth) || 1), 1, 12);
+    return {
+      name: name.slice(0, 40),
+      type: type,
+      category: cat,
+      amount: amount,
+      cycle: cycle,
+      day: day,
+      month: month,
+      memo: String(x.memo == null ? '' : x.memo).trim().slice(0, 60),
+      active: x.active !== false
+    };
+  }
+
+  function importRowHTML(r) {
+    var d = parseKey(r.date);
+    var dl = d ? (d.getMonth() + 1) + '/' + pad2(d.getDate()) : r.date;
+    return '<div class="im-row">' +
+      '<span class="d">' + esc(dl) + '</span>' +
+      '<span class="n">' + esc(r.title) + '</span>' +
+      '<span class="c">' + esc(r.category) + '</span>' +
+      '<span class="a ' + r.type + '">' + (r.type === 'income' ? '+' : '−') + won(r.amount) + '</span>' +
+    '</div>';
+  }
+
+  function importFixedRowHTML(r) {
+    var cycleTxt = r.cycle === 'yearly'
+      ? '매년 ' + (r.month || 1) + '월 ' + r.day + '일'
+      : '매월 ' + r.day + '일';
+    return '<div class="im-row">' +
+      '<span class="d">' + (r.type === 'tel' ? '통신비' : '구독') + '</span>' +
+      '<span class="n">' + esc(r.name) + (r.active ? '' : ' (일시중지)') + '</span>' +
+      '<span class="c">' + esc(r.category) + ' · ' + esc(cycleTxt) + '</span>' +
+      '<span class="a">' + (r.cycle === 'yearly' ? '연 ' : '월 ') + won(r.amount) + '</span>' +
+    '</div>';
+  }
+
+  function importPreviewHTML(rows, fixedRows) {
+    var exp = 0, inc = 0;
+    rows.forEach(function (r) { if (r.type === 'income') inc += r.amount; else exp += r.amount; });
+    var head = [];
+    if (rows.length) head.push('가계부 ' + rows.length + '건');
+    if (fixedRows.length) head.push('고정비 ' + fixedRows.length + '건');
+    var html = '<p class="im-total">' + esc(head.join(' + ')) + '</p>';
+    if (rows.length) {
+      html += '<div class="im-sum">' +
+          '<div><div class="k">가계부</div><div class="v">' + rows.length + '건</div></div>' +
+          '<div><div class="k">지출</div><div class="v exp">' + won(exp) + '</div></div>' +
+          '<div><div class="k">수입</div><div class="v inc">' + won(inc) + '</div></div>' +
+        '</div>' +
+        '<div class="im-list">' + rows.map(importRowHTML).join('') + '</div>';
+    }
+    if (fixedRows.length) {
+      html += '<div class="im-sub">고정비</div>' +
+        '<div class="im-list">' + fixedRows.map(importFixedRowHTML).join('') + '</div>';
+    }
+    return html;
+  }
+
+  function importTotalCount() { return importRows.length + importFixedRows.length; }
+
+  function paintImportAdd() {
+    var btn = $('#imAdd');
+    if (!btn) return;
+    var n = importTotalCount();
+    btn.disabled = !n;
+    btn.textContent = n ? n + '건 추가하기' : '추가하기';
+  }
+
+  function setImportPreview(res) {
+    var box = $('#imPreview');
+    if (!box) return;
+    importRows = [];
+    importFixedRows = [];
+    if (!res) {
+      box.innerHTML = '<p class="im-msg">링크나 코드를 붙여넣으면 여기에 미리보기가 나타나요.</p>';
+    } else if (!res.ok) {
+      box.innerHTML = '<p class="im-msg err">' + esc(res.message) + '</p>';
+    } else {
+      importRows = res.rows;
+      importFixedRows = res.fixed || [];
+      box.innerHTML = importPreviewHTML(importRows, importFixedRows) +
+        (res.skipped ? '<p class="help">형식이 맞지 않는 ' + res.skipped + '건은 빼고 가져와요.</p>' : '');
+    }
+    paintImportAdd();
+  }
+
+  function applyImportText(text) {
+    var res = parseImportText(text);
+    setImportPreview(res);
+    return res;
+  }
+
+  function openImportSheet(mode) {
+    importMode = mode === 'hash' ? 'hash' : 'code';
+    var title = $('#imTitle');
+    var inputWrap = $('#imInputWrap');
+    var help = $('#imHelp');
+    var ta = $('#imText');
+    if (title) title.textContent = importMode === 'hash' ? '가져올 내역 확인' : '내역 일괄 추가';
+    if (inputWrap) inputWrap.style.display = importMode === 'hash' ? 'none' : '';
+    if (help) {
+      help.textContent = importMode === 'hash'
+        ? '지금 있는 내역·고정비는 그대로 두고 더해요. 추가하면 이 링크는 주소에서 빠져서 다시 뜨지 않아요.'
+        : '지금 있는 내역·고정비는 그대로 두고 더해요. 붙여넣으면 바로 아래에 미리보기가 나타나요.';
+    }
+    if (ta) ta.value = '';
+    setImportPreview(null);
+    openSheet('importSheet');
+    if (importMode === 'code') {
+      setTimeout(function () { try { if (ta) ta.focus(); } catch (e) { /* noop */ } }, 280);
+    }
+  }
+
+  function clearImportHash() {
+    try {
+      if (importHashValue()) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } catch (e) { /* file:// 등에서는 막힐 수 있음 */ }
+    lastImportHash = '';
+  }
+
+  // 주소의 #import= 값을 읽어 확인 시트를 띄운다
+  function checkImportHash() {
+    var val = importHashValue();
+    if (!val) { lastImportHash = ''; return; }
+    if (val === lastImportHash) return;
+    closeSheets();
+    lastImportHash = val;
+    openImportSheet('hash');
+    setImportPreview(parseImportText('#import=' + val));
+  }
+
+  // 미리보기 중인 내역·고정비를 기존 목록 뒤에 추가한다 (덮어쓰지 않음)
+  function applyImportAll() {
+    if (!importTotalCount()) return;
+    var addedTx = 0, addedFixed = 0;
+    var latest = '';
+    importRows.forEach(function (r) {
+      var e = normEntry({
+        id: uid(),
+        type: r.type,
+        category: r.category,
+        title: r.title,
+        amount: r.amount,
+        date: r.date,
+        memo: r.memo,
+        ts: Date.now() + addedTx
+      });
+      if (!e) return;
+      state.ledger.push(e);
+      addedTx++;
+      if (e.date.slice(0, 7) > latest) latest = e.date.slice(0, 7);
+    });
+    importFixedRows.forEach(function (r) {
+      var it = normFixed({
+        id: uid(),
+        name: r.name,
+        type: r.type,
+        category: r.category,
+        amount: r.amount,
+        cycle: r.cycle,
+        payDay: r.day,
+        payMonth: r.month,
+        memo: r.memo,
+        active: r.active
+      });
+      if (!it) return;
+      state.fixed.push(it);
+      addedFixed++;
+    });
+    if (!addedTx && !addedFixed) { toast('추가할 내역이 없어요'); return; }
+    save();
+    importRows = [];
+    importFixedRows = [];
+    closeSheets();
+    clearImportHash();
+    if (addedTx) {
+      if (latest) ui.ledgerMonth = latest;
+      ui.tab = 'ledger';
+      syncDraftDateToMonth();
+    } else {
+      ui.tab = 'fixed';
+    }
+    render();
+    try { window.scrollTo(0, 0); } catch (e) { /* noop */ }
+    toast(addedFixed
+      ? (addedTx ? '가계부 ' + addedTx + '건 · 고정비 ' + addedFixed + '건을 추가했어요' : '고정비 ' + addedFixed + '건을 추가했어요')
+      : addedTx + '건이 가계부에 추가됐어요');
+  }
+
+  function pasteFromClipboard() {
+    var ta = $('#imText');
+    function fail() {
+      if (ta) { try { ta.focus(); ta.select(); } catch (e) { /* noop */ } }
+      toast('붙여넣기가 막혀 있어요. 입력창을 길게 눌러 직접 붙여넣어 주세요');
+    }
+    function done(text) {
+      if (!text) { toast('클립보드가 비어 있어요'); return; }
+      if (ta) ta.value = text;
+      applyImportText(text);
+    }
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+        navigator.clipboard.readText().then(done).catch(fail);
+      } else fail();
+    } catch (e) { fail(); }
+  }
+
   /* ================= toast ================= */
   var toastTimer = null;
   function toast(msg) {
@@ -1509,6 +1946,8 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
       case 'month-next': shiftMonth(1); break;
       case 'month-now': ui.ledgerMonth = currentMonthKey(); syncDraftDateToMonth(); render(); break;
       case 'sheet-close': closeSheets(); break;
+      case 'import-open': openImportSheet('code'); break;
+      case 'import-cancel': closeSheets(); break;
       case 'export': exportJSON(); break;
       case 'import': {
         var f = $('#importFile');
@@ -1635,7 +2074,31 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
       importJSON(f);
     });
 
+    var imText = $('#imText');
+    if (imText) {
+      imText.addEventListener('input', function () { applyImportText(imText.value); });
+    }
+    var imPasteBtn = $('#imPaste');
+    if (imPasteBtn) imPasteBtn.addEventListener('click', pasteFromClipboard);
+    var imClearBtn = $('#imClear');
+    if (imClearBtn) {
+      imClearBtn.addEventListener('click', function () {
+        if (imText) imText.value = '';
+        setImportPreview(null);
+        try { if (imText) imText.focus(); } catch (e) { /* noop */ }
+      });
+    }
+    var imAddBtn = $('#imAdd');
+    if (imAddBtn) imAddBtn.addEventListener('click', applyImportAll);
+    var imCancelBtn = $('#imCancel');
+    if (imCancelBtn) imCancelBtn.addEventListener('click', closeSheets);
+
+    window.addEventListener('hashchange', checkImportHash);
+
     render();
+
+    // Safari에서 받은 #import= 링크로 열렸으면 바로 확인 시트를 띄운다
+    if (importHashValue()) checkImportHash();
   }
 
   if (document.readyState === 'loading') {
